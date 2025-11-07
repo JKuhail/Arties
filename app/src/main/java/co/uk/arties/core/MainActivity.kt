@@ -1,4 +1,4 @@
-package co.uk.arties
+package co.uk.arties.core
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
