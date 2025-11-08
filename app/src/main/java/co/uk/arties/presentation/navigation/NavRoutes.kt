@@ -1,0 +1,32 @@
+package co.uk.arties.presentation.navigation
+
+sealed class NavRoutes(val route: String) {
+
+    // Shared
+    data object Onboard : NavRoutes("onboard")
+    data object Login : NavRoutes("login")
+    data object Register : NavRoutes("register")
+
+    // Artist routes
+    sealed class Artist(route: String) : NavRoutes(route) {
+        data object Dashboard : Artist("artist_dashboard")
+        data object Upload : Artist("artist_upload")
+        data object Mockup : Artist("artist_mockup")
+        data object Storefront : Artist("artist_storefront")
+        data object Orders : Artist("artist_orders")
+        data object Wallet : Artist("artist_wallet")
+    }
+
+    // Customer routes
+    sealed class Customer(route: String) : NavRoutes(route) {
+        data object Home : Customer("customer_home")
+        data object Cart : Customer("customer_cart")
+        data object Wishlist : Customer("customer_wishlist")
+        data object Profile : Customer("customer_profile")
+        data object ProductDetails : Customer("customer_product_details")
+        data object ArtistProfile : Customer("customer_artist_profile")
+
+        data object Checkout : Customer("customer_checkout")
+        data object OrderTracking : Customer("customer_order_tracking")
+    }
+}
