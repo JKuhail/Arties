@@ -1,6 +1,7 @@
 package co.uk.arties.core
 
 import co.uk.arties.R
+import co.uk.arties.domain.models.Artist
 import co.uk.arties.domain.models.CartItem
 import co.uk.arties.domain.models.Category
 import co.uk.arties.domain.models.Home
@@ -24,6 +25,14 @@ val dummyProduct = Product(
     price = 19.99,
     image = R.drawable.dummy_product_image,
     isLiked = false
+)
+
+val dummyArtist = Artist(
+    id = 2,
+    name = "Van Gogh",
+    username = "van_gogh",
+    bio = "Dutch post-impressionist painter",
+    profilePic = R.drawable.dummy_artist_pic
 )
 
 val dummyHomeCategory = HomeCategory(
