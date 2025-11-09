@@ -1,4 +1,4 @@
-package co.uk.arties.presentation.customer.components
+package co.uk.arties.presentation.shared.components
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Row
