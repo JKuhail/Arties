@@ -7,14 +7,15 @@ import co.uk.arties.domain.models.Home
 import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.domain.models.Product
 import co.uk.arties.domain.models.WishlistItem
+import co.uk.arties.presentation.customer.main.home.HomeUiState
 
 
-/*val dummyCategory = Category(
+val dummyCategory = Category(
     id = 1,
     title = "Chairs",
     image = 0,
     description = ""
-)*/
+)
 
 val dummyProduct = Product(
     id = 2,
@@ -25,7 +26,6 @@ val dummyProduct = Product(
     isLiked = false
 )
 
-/*
 val dummyHomeCategory = HomeCategory(
     id = 1,
     title = "Chairs",
@@ -66,7 +66,7 @@ val dummyCartItem = CartItem(
     quantity = 2
 )
 
-val dummyCartUiState = CartUiState(
+/*val dummyCartUiState = CartUiState(
     isLoading = false,
     cartData = listOf(
         dummyCartItem,
@@ -78,7 +78,7 @@ val dummyCartUiState = CartUiState(
     ),
     totalPrice = 149.99,
     exception = null
-)
+)*/
 
 val dummyWishlistItem = WishlistItem(
     id = 87645,
@@ -89,7 +89,7 @@ val dummyWishlistItem = WishlistItem(
     image = listOf(R.drawable.dummy_product_image)
 )
 
-val dummyWishlistUiState = WishlistUiState(
+/*val dummyWishlistUiState = WishlistUiState(
     isLoading = false,
     wishlistData = listOf(
         dummyWishlistItem,
