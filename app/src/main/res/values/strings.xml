@@ -24,6 +24,8 @@
     <!-- Home -->
     <string name="home_screen_title">Arties</string>
     <string name="home_featured_artists">Featured Artists</string>
+    <string name="home_categories">Categories</string>
+    <string name="home_shirts">Shirts</string>
     <string name="home_see_more">See More</string>
     <string name="home_search_hint">Search art, products, or artists…</string>
     <string name="home_nav_home">Home</string>

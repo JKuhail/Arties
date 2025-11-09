@@ -13,8 +13,8 @@ import co.uk.arties.presentation.customer.main.home.HomeUiState
 
 val dummyCategory = Category(
     id = 1,
-    title = "Chairs",
-    image = 0,
+    title = "Shirts",
+    image = R.drawable.dummy_product_image,
     description = ""
 )
 

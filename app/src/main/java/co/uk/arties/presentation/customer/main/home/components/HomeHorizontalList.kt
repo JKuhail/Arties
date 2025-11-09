@@ -41,7 +41,7 @@ fun <T> HomeHorizontalList(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp),
+                .padding(start = 16.dp, end = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -52,7 +52,8 @@ fun <T> HomeHorizontalList(
             )
             Text(
                 modifier = Modifier
-                    .clickable { onEvent(HomeEvent.SeeMoreClicked) },
+                    .clickable { onEvent(HomeEvent.SeeMoreClicked) }
+                    .padding(8.dp),
                 text = stringResource(R.string.home_see_more),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onBackground
@@ -60,8 +61,7 @@ fun <T> HomeHorizontalList(
         }
         Spacer(modifier = Modifier.padding(vertical = 8.dp))
         LazyRow(
-            modifier = Modifier
-                .fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             contentPadding = PaddingValues(horizontal = 16.dp)
         ) {
@@ -84,7 +84,7 @@ private fun HomeHorizontalListPreview() {
                 dummyArtist,
                 dummyArtist,
                 dummyArtist,
-                dummyArtist,
+                dummyArtist
             )
         ) {
             ArtistItem(artist = it)

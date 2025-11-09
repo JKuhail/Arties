@@ -14,10 +14,14 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyArtist
+import co.uk.arties.core.dummyCategory
 import co.uk.arties.core.dummyHomeUiState
+import co.uk.arties.core.dummyProduct
 import co.uk.arties.presentation.customer.main.home.components.AppBar
 import co.uk.arties.presentation.customer.main.home.components.ArtistItem
+import co.uk.arties.presentation.customer.main.home.components.CategoryItem
 import co.uk.arties.presentation.customer.main.home.components.HomeHorizontalList
+import co.uk.arties.presentation.shared.components.ProductItem
 import co.uk.arties.ui.theme.ArtiesTheme
 
 @Composable
@@ -52,10 +56,75 @@ fun HomeScreen(
                     dummyArtist,
                 )
             ) {
-                ArtistItem(artist = it)
+                ArtistItem(artist = it) { id ->
+                    onEvent(HomeEvent.ArtistClicked(id))
+                }
             }
-        }
+            Spacer(modifier = Modifier.padding(vertical = 16.dp))
+            HomeHorizontalList(
+                title = R.string.home_categories,
+                list = listOf(
+                    dummyCategory,
+                    dummyCategory,
+                    dummyCategory,
+                    dummyCategory,
+                    dummyCategory,
+                    dummyCategory,
+                )
+            ) {
+                CategoryItem(category = it) { id ->
+                    onEvent(HomeEvent.CategoryClicked(id))
+                }
+            }
+            Spacer(modifier = Modifier.padding(vertical = 16.dp))
 
+            HomeHorizontalList(
+                title = R.string.home_shirts,
+                list = listOf(
+                    dummyProduct,
+                    dummyProduct,
+                    dummyProduct,
+                    dummyProduct,
+                    dummyProduct,
+                    dummyProduct,
+                )
+            ) {
+                ProductItem(
+                    product = it,
+                    onProductClicked = { id ->
+                        onEvent(HomeEvent.ProductClicked(id))
+                    },
+                    onLikeClicked = { id ->
+                        onEvent(HomeEvent.LikeClicked(id))
+                    }
+                )
+            }
+            Spacer(modifier = Modifier.padding(vertical = 16.dp))
+
+            HomeHorizontalList(
+                title = R.string.home_shirts,
+                list = listOf(
+                    dummyProduct,
+                    dummyProduct,
+                    dummyProduct,
+                    dummyProduct,
+                    dummyProduct,
+                    dummyProduct,
+                )
+            ) {
+                ProductItem(
+                    product = it,
+                    onProductClicked = { id ->
+                        onEvent(HomeEvent.ProductClicked(id))
+                    },
+                    onLikeClicked = { id ->
+                        onEvent(HomeEvent.LikeClicked(id))
+                    }
+                )
+            }
+
+            Spacer(modifier = Modifier.padding(vertical = 16.dp))
+        }
     }
 }
 

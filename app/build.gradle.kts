@@ -63,6 +63,8 @@ dependencies {
 
     implementation(libs.bundles.ktor)
 
+    implementation(libs.accompanist.systemuicontroller)
+
     testImplementation(libs.junit)
 
     androidTestImplementation(libs.androidx.junit)

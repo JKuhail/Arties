@@ -35,7 +35,8 @@ import co.uk.arties.ui.theme.ArtiesTheme
 fun ProductItem(
     modifier: Modifier = Modifier,
     product: Product,
-    onEvent: () -> Unit = {}
+    onProductClicked: (id: Int) -> Unit = {},
+    onLikeClicked: (id: Int) -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -44,7 +45,8 @@ fun ProductItem(
                 color = MaterialTheme.colorScheme.surfaceContainer,
                 shape = MaterialTheme.shapes.large
             )
-            .clickable { onEvent() }
+            .clip(shape = MaterialTheme.shapes.large)
+            .clickable { onProductClicked(product.id) }
     ) {
         Image(
             painter = painterResource(id = product.image),
@@ -84,7 +86,7 @@ fun ProductItem(
                 color = MaterialTheme.colorScheme.onSurface
             )
             FilledIconButton(
-                onClick = onEvent,
+                onClick = { onLikeClicked(product.id) },
                 shape = MaterialTheme.shapes.medium,
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.tertiaryContainer,

@@ -27,13 +27,14 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun ArtistItem(
     modifier: Modifier = Modifier,
-    artist: Artist
+    artist: Artist,
+    onClick: (id: Int) -> Unit = {}
 ) {
     Column(
         modifier = modifier
             .width(90.dp)
             .background(MaterialTheme.colorScheme.background)
-            .clickable {},
+            .clickable { onClick(artist.id) },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -48,7 +49,7 @@ fun ArtistItem(
         Spacer(modifier = Modifier.size(4.dp))
         Text(
             text = artist.name,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
