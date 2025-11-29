@@ -39,7 +39,6 @@ class MainActivity : ComponentActivity() {
                         startDestination = NavRoutes.Customer.Main.route,
                         navController = navController
                     )
-                    HomeScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
