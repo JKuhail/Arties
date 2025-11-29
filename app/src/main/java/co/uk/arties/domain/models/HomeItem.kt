@@ -1,6 +1,6 @@
 package co.uk.arties.domain.models
 
-data class Product(
+data class HomeItem(
     val id: Int,
     val title: String,
     val artist: String,
@@ -22,7 +22,7 @@ data class ProductDetails(
     val colours: List<String>,
     val selectedColour: String,
     val quantity: Int,
-    val relatedProducts: List<Product>,
+    val relatedProducts: List<HomeItem>,
     val isLiked: Boolean
 )
 

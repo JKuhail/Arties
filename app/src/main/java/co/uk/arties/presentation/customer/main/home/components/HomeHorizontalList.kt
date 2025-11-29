@@ -1,6 +1,5 @@
 package co.uk.arties.presentation.customer.main.home.components
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,17 +20,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
-import co.uk.arties.core.dummyArtist
+import co.uk.arties.core.dummyArtistsHomeCategory
+import co.uk.arties.domain.models.HomeCategory
+import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.presentation.customer.main.home.HomeEvent
 import co.uk.arties.ui.theme.ArtiesTheme
 
 @Composable
-fun <T> HomeHorizontalList(
+fun HomeHorizontalList(
     modifier: Modifier = Modifier,
-    @StringRes title: Int,
-    list: List<T>,
+    homeCategory: HomeCategory,
     onEvent: (HomeEvent) -> Unit = {},
-    composable: @Composable (T) -> Unit = {}
+    composable: @Composable (item: HomeItem) -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -46,13 +46,13 @@ fun <T> HomeHorizontalList(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = stringResource(title),
+                text = homeCategory.title,
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
                 modifier = Modifier
-                    .clickable { onEvent(HomeEvent.SeeMoreClicked) }
+                    .clickable { onEvent(HomeEvent.SeeMoreClicked(homeCategory.id)) }
                     .padding(8.dp),
                 text = stringResource(R.string.home_see_more),
                 style = MaterialTheme.typography.bodyMedium,
@@ -65,7 +65,7 @@ fun <T> HomeHorizontalList(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             contentPadding = PaddingValues(horizontal = 16.dp)
         ) {
-            items(list) { item ->
+            items(homeCategory.homeItems) { item ->
                 composable(item)
             }
         }
@@ -77,15 +77,7 @@ fun <T> HomeHorizontalList(
 private fun HomeHorizontalListPreview() {
     ArtiesTheme {
         HomeHorizontalList(
-            title = R.string.home_featured_artists,
-            list = listOf(
-                dummyArtist,
-                dummyArtist,
-                dummyArtist,
-                dummyArtist,
-                dummyArtist,
-                dummyArtist
-            )
+            homeCategory = dummyArtistsHomeCategory
         ) {
             ArtistItem(artist = it)
         }

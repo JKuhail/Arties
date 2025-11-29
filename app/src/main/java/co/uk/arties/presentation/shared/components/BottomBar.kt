@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,9 +32,9 @@ fun BottomBar(
     navController: NavHostController,
     items: List<BottomNavItem> = listOf(
         BottomNavItem.Home,
+        BottomNavItem.Feed,
         BottomNavItem.Cart,
-        BottomNavItem.Wishlist,
-        BottomNavItem.Profile
+        BottomNavItem.Wishlist
     )
 ) {
     NavigationBar(
@@ -70,6 +71,7 @@ fun BottomBar(
                     },
                     icon = {
                         Icon(
+                            modifier = Modifier.size(24.dp),
                             painter = painterResource(
                                 id =
                                     if (item.navRoute.route == navController.currentDestination?.route)

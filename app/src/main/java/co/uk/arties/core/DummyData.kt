@@ -6,19 +6,21 @@ import co.uk.arties.domain.models.CartItem
 import co.uk.arties.domain.models.Category
 import co.uk.arties.domain.models.Home
 import co.uk.arties.domain.models.HomeCategory
-import co.uk.arties.domain.models.Product
+import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.domain.models.WishlistItem
 import co.uk.arties.presentation.customer.main.home.HomeUiState
 
 
-val dummyCategory = Category(
+val dummyCategory = HomeItem(
     id = 1,
     title = "Shirts",
     image = R.drawable.dummy_product_image,
-    description = ""
+    artist = "Luna Art Studio",
+    price = 19.99,
+    isLiked = false
 )
 
-val dummyProduct = Product(
+val dummyProduct = HomeItem(
     id = 2,
     title = "Golden Forest",
     artist = "Luna Art Studio",
@@ -27,36 +29,35 @@ val dummyProduct = Product(
     isLiked = false
 )
 
-val dummyArtist = Artist(
+val dummyArtist = HomeItem(
     id = 2,
-    name = "Van Gogh",
-    username = "van_gogh",
-    bio = "Dutch post-impressionist painter",
-    profilePic = R.drawable.dummy_artist_pic
+    title = "Van Gogh",
+    artist = "Luna Art Studio",
+    price = 19.99,
+    image = R.drawable.dummy_artist_pic,
+    isLiked = false
 )
 
 val dummyHomeCategory = HomeCategory(
     id = 1,
     title = "Chairs",
-    products = listOf(dummyProduct, dummyProduct, dummyProduct)
+    homeItems = listOf(dummyProduct, dummyProduct, dummyProduct, dummyProduct)
+)
+
+val dummyArtistsHomeCategory = HomeCategory(
+    id = 1,
+    title = "Featured Artists",
+    homeItems = listOf(dummyArtist, dummyArtist, dummyArtist, dummyArtist, dummyArtist)
+)
+
+val dummyHomeCategories = HomeCategory(
+    id = 1,
+    title = "Categories",
+    homeItems = listOf(dummyCategory, dummyCategory, dummyCategory, dummyCategory)
 )
 
 val dummyHome = Home(
     notificationsCount = 5,
-    slider = listOf(
-        R.drawable.dummy_slider_image,
-        R.drawable.dummy_slider_image,
-        R.drawable.dummy_slider_image
-    ),
-    categories = listOf(
-        dummyCategory,
-        dummyCategory,
-        dummyCategory,
-        dummyCategory,
-        dummyCategory,
-        dummyCategory,
-        dummyCategory
-    ),
     homeCategories = listOf(dummyHomeCategory, dummyHomeCategory, dummyHomeCategory)
 )
 

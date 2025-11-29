@@ -22,12 +22,13 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.core.dummyArtist
 import co.uk.arties.domain.models.Artist
+import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.ui.theme.ArtiesTheme
 
 @Composable
 fun ArtistItem(
     modifier: Modifier = Modifier,
-    artist: Artist,
+    artist: HomeItem,
     onClick: (id: Int) -> Unit = {}
 ) {
     Column(
@@ -42,13 +43,13 @@ fun ArtistItem(
             modifier = Modifier
                 .size(90.dp)
                 .clip(RoundedCornerShape(100.dp)),
-            painter = painterResource(id = artist.profilePic),
+            painter = painterResource(id = artist.image),
             contentDescription = null,
             contentScale = ContentScale.Crop
         )
         Spacer(modifier = Modifier.size(4.dp))
         Text(
-            text = artist.name,
+            text = artist.title,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 2,

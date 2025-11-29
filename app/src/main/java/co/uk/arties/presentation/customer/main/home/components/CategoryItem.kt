@@ -25,12 +25,13 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyCategory
 import co.uk.arties.domain.models.Category
+import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.ui.theme.ArtiesTheme
 
 @Composable
 fun CategoryItem(
     modifier: Modifier = Modifier,
-    category: Category,
+    category: HomeItem,
     onClick: (id: Int) -> Unit = {}
 ) {
     Box(

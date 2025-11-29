@@ -28,13 +28,13 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyProduct
-import co.uk.arties.domain.models.Product
+import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.ui.theme.ArtiesTheme
 
 @Composable
 fun ProductItem(
     modifier: Modifier = Modifier,
-    product: Product,
+    product: HomeItem,
     onProductClicked: (id: Int) -> Unit = {},
     onLikeClicked: (id: Int) -> Unit = {}
 ) {

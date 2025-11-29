@@ -63,7 +63,6 @@ dependencies {
 
     implementation(libs.bundles.ktor)
 
-    implementation(libs.accompanist.systemuicontroller)
 
     testImplementation(libs.junit)
 

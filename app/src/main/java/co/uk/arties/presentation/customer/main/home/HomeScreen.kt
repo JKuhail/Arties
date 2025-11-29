@@ -12,11 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import co.uk.arties.R
-import co.uk.arties.core.dummyArtist
-import co.uk.arties.core.dummyCategory
+import co.uk.arties.core.dummyArtistsHomeCategory
+import co.uk.arties.core.dummyHomeCategories
+import co.uk.arties.core.dummyHomeCategory
 import co.uk.arties.core.dummyHomeUiState
-import co.uk.arties.core.dummyProduct
 import co.uk.arties.presentation.customer.main.home.components.AppBar
 import co.uk.arties.presentation.customer.main.home.components.ArtistItem
 import co.uk.arties.presentation.customer.main.home.components.CategoryItem
@@ -45,50 +44,20 @@ fun HomeScreen(
                 .verticalScroll(rememberScrollState())
         ) {
             Spacer(modifier = Modifier.padding(vertical = 8.dp))
-            HomeHorizontalList(
-                title = R.string.home_featured_artists,
-                list = listOf(
-                    dummyArtist,
-                    dummyArtist,
-                    dummyArtist,
-                    dummyArtist,
-                    dummyArtist,
-                    dummyArtist,
-                )
-            ) {
+            HomeHorizontalList(homeCategory = dummyArtistsHomeCategory) {
                 ArtistItem(artist = it) { id ->
                     onEvent(HomeEvent.ArtistClicked(id))
                 }
             }
             Spacer(modifier = Modifier.padding(vertical = 16.dp))
-            HomeHorizontalList(
-                title = R.string.home_categories,
-                list = listOf(
-                    dummyCategory,
-                    dummyCategory,
-                    dummyCategory,
-                    dummyCategory,
-                    dummyCategory,
-                    dummyCategory,
-                )
-            ) {
+            HomeHorizontalList(homeCategory = dummyHomeCategories) {
                 CategoryItem(category = it) { id ->
                     onEvent(HomeEvent.CategoryClicked(id))
                 }
             }
             Spacer(modifier = Modifier.padding(vertical = 16.dp))
 
-            HomeHorizontalList(
-                title = R.string.home_shirts,
-                list = listOf(
-                    dummyProduct,
-                    dummyProduct,
-                    dummyProduct,
-                    dummyProduct,
-                    dummyProduct,
-                    dummyProduct,
-                )
-            ) {
+            HomeHorizontalList(homeCategory = dummyHomeCategory) {
                 ProductItem(
                     product = it,
                     onProductClicked = { id ->
@@ -101,17 +70,7 @@ fun HomeScreen(
             }
             Spacer(modifier = Modifier.padding(vertical = 16.dp))
 
-            HomeHorizontalList(
-                title = R.string.home_shirts,
-                list = listOf(
-                    dummyProduct,
-                    dummyProduct,
-                    dummyProduct,
-                    dummyProduct,
-                    dummyProduct,
-                    dummyProduct,
-                )
-            ) {
+            HomeHorizontalList(homeCategory = dummyHomeCategory) {
                 ProductItem(
                     product = it,
                     onProductClicked = { id ->
@@ -122,7 +81,6 @@ fun HomeScreen(
                     }
                 )
             }
-
             Spacer(modifier = Modifier.padding(vertical = 16.dp))
         }
     }

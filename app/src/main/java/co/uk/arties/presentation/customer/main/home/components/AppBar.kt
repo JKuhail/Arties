@@ -1,5 +1,6 @@
 package co.uk.arties.presentation.customer.main.home.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -23,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -43,11 +46,13 @@ fun AppBar(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(color = MaterialTheme.colorScheme.surfaceContainer,
+            .background(
+                color = MaterialTheme.colorScheme.surfaceContainer,
                 MaterialTheme.shapes.large.copy(
                     topEnd = CornerSize(0.dp),
                     topStart = CornerSize(0.dp)
-                ))
+                )
+            )
             .padding(vertical = 4.dp, horizontal = 16.dp)
     ) {
         Box(
@@ -61,22 +66,26 @@ fun AppBar(
                 style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.ExtraBold),
                 color = MaterialTheme.colorScheme.primary
             )
-            IconButton(
-                onClick = { onEvent(HomeEvent.NotificationIconClicked) },
-                shape = MaterialTheme.shapes.extraLarge,
-                colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                ),
+            Row(
                 modifier = Modifier
-                    .size(36.dp)
-                    .align(Alignment.CenterEnd)
+                    .align(Alignment.CenterEnd),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_notification),
-                    contentDescription = "Notifications",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                /*                    uiState?.homeData?.notificationsCount?.let { notificationsCount ->
+                IconButton(
+                    onClick = { onEvent(HomeEvent.NotificationIconClicked) },
+                    shape = MaterialTheme.shapes.extraLarge,
+                    colors = IconButtonDefaults.iconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                    ),
+                    modifier = Modifier
+                        .size(36.dp)
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.ic_notification),
+                        contentDescription = "Notifications",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    /*                    uiState?.homeData?.notificationsCount?.let { notificationsCount ->
                                         if (notificationsCount > 0) {
                                             Box(
                                                 modifier = Modifier
@@ -96,6 +105,39 @@ fun AppBar(
                                             }
                                         }
                                     }*/
+                }
+                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                Box(
+                    modifier = Modifier
+                        .clip(MaterialTheme.shapes.extraLarge)
+                        .clickable { onEvent(HomeEvent.ProfileIconClicked) }
+                ) {
+                    IconButton(
+                        onClick = { onEvent(HomeEvent.NotificationIconClicked) },
+                        shape = MaterialTheme.shapes.extraLarge,
+                        colors = IconButtonDefaults.iconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                        ),
+                        modifier = Modifier
+                            .size(36.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_nav_profile),
+                            contentDescription = "Notifications",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Image(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape),
+                        painter = painterResource(id = R.drawable.dummy_artist_pic),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop
+                    )
+                }
+
+
             }
         }
         Row(

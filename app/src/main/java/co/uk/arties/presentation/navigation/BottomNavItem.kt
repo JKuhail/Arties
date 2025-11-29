@@ -17,6 +17,13 @@ sealed class BottomNavItem(
         R.drawable.ic_nav_home_filled
     )
 
+    object Feed : BottomNavItem(
+        NavRoutes.Customer.Feed,
+        R.string.home_nav_feed,
+        R.drawable.ic_nav_feed,
+        R.drawable.ic_nav_feed_filled
+    )
+
     object Cart : BottomNavItem(
         NavRoutes.Customer.Cart,
         R.string.home_nav_cart,
@@ -32,10 +39,5 @@ sealed class BottomNavItem(
             R.drawable.ic_nav_wishlist_filled
         )
 
-    object Profile : BottomNavItem(
-        NavRoutes.Customer.Profile,
-        R.string.home_nav_profile,
-        R.drawable.ic_nav_profile,
-        R.drawable.ic_nav_profile_filled
-    )
+
 }

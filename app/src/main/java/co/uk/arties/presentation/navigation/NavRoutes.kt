@@ -6,6 +6,7 @@ sealed class NavRoutes(val route: String) {
     data object Onboard : NavRoutes("onboard")
     data object Login : NavRoutes("login")
     data object Register : NavRoutes("register")
+    data object Profile : Customer("customer_profile")
 
     // Artist routes
     sealed class Artist(route: String) : NavRoutes(route) {
@@ -19,10 +20,11 @@ sealed class NavRoutes(val route: String) {
 
     // Customer routes
     sealed class Customer(route: String) : NavRoutes(route) {
+        data object Main : Customer("customer_main")
         data object Home : Customer("customer_home")
         data object Cart : Customer("customer_cart")
         data object Wishlist : Customer("customer_wishlist")
-        data object Profile : Customer("customer_profile")
+        data object Feed : Customer("customer_feed")
         data object ProductDetails : Customer("customer_product_details")
         data object ArtistProfile : Customer("customer_artist_profile")
 

@@ -31,5 +31,5 @@
     <string name="home_nav_home">Home</string>
     <string name="home_nav_cart">Cart</string>
     <string name="home_nav_wishlist">Wishlist</string>
-    <string name="home_nav_profile">Profile</string>
+    <string name="home_nav_feed">Feed</string>
 </resources>
