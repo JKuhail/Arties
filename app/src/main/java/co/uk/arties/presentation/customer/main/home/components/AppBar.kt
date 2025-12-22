@@ -127,14 +127,14 @@ fun AppBar(
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Image(
+/*                    Image(
                         modifier = Modifier
                             .size(36.dp)
                             .clip(CircleShape),
                         painter = painterResource(id = R.drawable.dummy_artist_pic),
                         contentDescription = null,
                         contentScale = ContentScale.Crop
-                    )
+                    )*/
                 }
 
 

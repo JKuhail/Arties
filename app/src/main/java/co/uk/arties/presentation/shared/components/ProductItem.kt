@@ -88,10 +88,6 @@ fun ProductItem(
             FilledIconButton(
                 onClick = { onLikeClicked(product.id) },
                 shape = MaterialTheme.shapes.medium,
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-                ),
                 modifier = Modifier.size(36.dp)
             ) {
                 Icon(
