@@ -9,6 +9,7 @@ import co.uk.arties.domain.models.Home
 import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.domain.models.WishlistItem
+import co.uk.arties.presentation.customer.main.cart.CartUiState
 import co.uk.arties.presentation.customer.main.feed.FeedUiState
 import co.uk.arties.presentation.customer.main.home.HomeUiState
 
@@ -96,7 +97,7 @@ val dummyCartItem = CartItem(
     quantity = 2
 )
 
-/*val dummyCartUiState = CartUiState(
+val dummyCartUiState = CartUiState(
     isLoading = false,
     cartData = listOf(
         dummyCartItem,
@@ -108,7 +109,7 @@ val dummyCartItem = CartItem(
     ),
     totalPrice = 149.99,
     exception = null
-)*/
+)
 
 val dummyWishlistItem = WishlistItem(
     id = 87645,

@@ -41,7 +41,7 @@ fun MainButton(
             Spacer(modifier = Modifier.padding(horizontal = 4.dp))
         }
         Text(
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.titleSmall,
             text = stringResource(text)
         )
     }
@@ -66,7 +66,7 @@ fun SecondaryButton(
         onClick = onClick
     ) {
         Text(
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.titleSmall,
             text = stringResource(text)
         )
     }
@@ -87,7 +87,7 @@ fun TextButton(
         )
     ) {
         Text(
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.titleSmall,
             text = stringResource(text)
         )
     }

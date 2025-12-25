@@ -2,9 +2,11 @@ package co.uk.arties.presentation.customer.main.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -38,50 +40,62 @@ fun HomeScreen(
             uiState = state,
             onEvent = onEvent
         )
-        Column(
+        LazyColumn(
             modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .fillMaxSize(),
+            contentPadding = PaddingValues(vertical = 16.dp)
         ) {
-            Spacer(modifier = Modifier.padding(vertical = 8.dp))
-            HomeHorizontalList(homeCategory = dummyArtistsHomeCategory) {
-                ArtistItem(artist = it) { id ->
-                    onEvent(HomeEvent.ArtistClicked(id))
+            item {
+                HomeHorizontalList(homeCategory = dummyArtistsHomeCategory) {
+                    ArtistItem(artist = it) { id ->
+                        onEvent(HomeEvent.ArtistClicked(id))
+                    }
                 }
             }
-            Spacer(modifier = Modifier.padding(vertical = 16.dp))
-            HomeHorizontalList(homeCategory = dummyHomeCategories) {
-                CategoryItem(category = it) { id ->
-                    onEvent(HomeEvent.CategoryClicked(id))
+            item {
+                Spacer(modifier = Modifier.padding(vertical = 16.dp))
+            }
+            item {
+                HomeHorizontalList(homeCategory = dummyHomeCategories) {
+                    CategoryItem(category = it) { id ->
+                        onEvent(HomeEvent.CategoryClicked(id))
+                    }
                 }
             }
-            Spacer(modifier = Modifier.padding(vertical = 16.dp))
+            item {
+                Spacer(modifier = Modifier.padding(vertical = 16.dp))
 
-            HomeHorizontalList(homeCategory = dummyHomeCategory) {
-                ProductItem(
-                    product = it,
-                    onProductClicked = { id ->
-                        onEvent(HomeEvent.ProductClicked(id))
-                    },
-                    onLikeClicked = { id ->
-                        onEvent(HomeEvent.LikeClicked(id))
-                    }
-                )
             }
-            Spacer(modifier = Modifier.padding(vertical = 16.dp))
+            item {
+                HomeHorizontalList(homeCategory = dummyHomeCategory) {
+                    ProductItem(
+                        product = it,
+                        onProductClicked = { id ->
+                            onEvent(HomeEvent.ProductClicked(id))
+                        },
+                        onLikeClicked = { id ->
+                            onEvent(HomeEvent.LikeClicked(id))
+                        }
+                    )
+                }
+            }
+            item {
+                Spacer(modifier = Modifier.padding(vertical = 16.dp))
 
-            HomeHorizontalList(homeCategory = dummyHomeCategory) {
-                ProductItem(
-                    product = it,
-                    onProductClicked = { id ->
-                        onEvent(HomeEvent.ProductClicked(id))
-                    },
-                    onLikeClicked = { id ->
-                        onEvent(HomeEvent.LikeClicked(id))
-                    }
-                )
             }
-            Spacer(modifier = Modifier.padding(vertical = 16.dp))
+            item {
+                HomeHorizontalList(homeCategory = dummyHomeCategory) {
+                    ProductItem(
+                        product = it,
+                        onProductClicked = { id ->
+                            onEvent(HomeEvent.ProductClicked(id))
+                        },
+                        onLikeClicked = { id ->
+                            onEvent(HomeEvent.LikeClicked(id))
+                        }
+                    )
+                }
+            }
         }
     }
 }

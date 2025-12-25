@@ -39,8 +39,8 @@ fun FeedScreen(
             modifier = Modifier
                 .fillMaxSize(),
             contentPadding = PaddingValues(
-                vertical = 8.dp,
-                horizontal = 8.dp
+                vertical = 16.dp,
+                horizontal = 16.dp
             ),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {

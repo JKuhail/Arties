@@ -32,4 +32,9 @@
     <string name="home_nav_cart">Cart</string>
     <string name="home_nav_wishlist">Wishlist</string>
     <string name="home_nav_feed">Feed</string>
+
+    <!-- Cart -->
+    <string name="cart_screen_title">Cart</string>
+    <string name="cart_screen_total">Total Price:</string>
+    <string name="cart_screen_checkout">Checkout</string>
 </resources>
