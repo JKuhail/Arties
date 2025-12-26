@@ -37,4 +37,16 @@
     <string name="cart_screen_title">Cart</string>
     <string name="cart_screen_total">Total Price:</string>
     <string name="cart_screen_checkout">Checkout</string>
+
+    <!-- Profile -->
+    <string name="profile_screen_title">Profile</string>
+    <string name="profile_screen_settings">Settings</string>
+    <string name="profile_screen_password">Change Password</string>
+    <string name="profile_screen_addresses">Shipping Addresses</string>
+    <string name="profile_screen_orders">Orders History</string>
+    <string name="profile_screen_privacy">Privacy Policy</string>
+    <string name="profile_screen_terms">Terms of service</string>
+    <string name="profile_screen_about">About us</string>
+    <string name="profile_screen_delete">Delete account</string>
+    <string name="profile_screen_logout">Logout</string>
 </resources>
