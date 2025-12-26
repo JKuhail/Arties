@@ -26,6 +26,10 @@ sealed class NavRoutes(val route: String) {
         data object Wishlist : Customer("customer_wishlist")
         data object Feed : Customer("customer_feed")
         data object ProductDetails : Customer("customer_product_details")
+        data object Profile : Customer("customer_profile")
+        data object Category : Customer("customer_category")
+        data object Notifications : Customer("customer_notifications")
+        data object Search : Customer("customer_search")
         data object ArtistProfile : Customer("customer_artist_profile")
 
         data object Checkout : Customer("customer_checkout")
