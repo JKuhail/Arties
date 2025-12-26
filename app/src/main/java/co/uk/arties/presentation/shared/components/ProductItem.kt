@@ -90,7 +90,14 @@ fun ProductItem(
                 modifier = Modifier.size(36.dp)
             ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_nav_wishlist),
+                    modifier = Modifier.size(20.dp),
+                    painter = painterResource(
+                        id =
+                            if (product.isLiked)
+                                R.drawable.ic_like_filled
+                            else
+                                R.drawable.ic_like_outlined
+                    ),
                     contentDescription = null
                 )
             }

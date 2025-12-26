@@ -42,7 +42,7 @@ fun FeedScreen(
                 vertical = 16.dp,
                 horizontal = 16.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(feedUiState?.feedData ?: emptyList()) {
                 FeedItem(

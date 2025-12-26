@@ -34,12 +34,3 @@ data class CartItem(
     val image: List<Int>,
     val quantity: Int,
 )
-
-data class WishlistItem(
-    val id: Int,
-    val title: String,
-    val description: String,
-    val price: Double,
-    val image: List<Int>,
-    val isLiked: Boolean
-)

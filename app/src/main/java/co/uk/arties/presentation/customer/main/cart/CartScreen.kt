@@ -68,7 +68,7 @@ fun CartScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.padding(vertical = 8.dp)) {
+            Column(modifier = Modifier.padding(vertical = 16.dp)) {
                 Text(
                     text = stringResource(R.string.cart_screen_total),
                     style = MaterialTheme.typography.bodySmall,

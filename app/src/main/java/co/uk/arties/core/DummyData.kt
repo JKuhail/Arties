@@ -1,17 +1,15 @@
 package co.uk.arties.core
 
 import co.uk.arties.R
-import co.uk.arties.domain.models.Artist
 import co.uk.arties.domain.models.CartItem
-import co.uk.arties.domain.models.Category
 import co.uk.arties.domain.models.Feed
 import co.uk.arties.domain.models.Home
 import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.domain.models.HomeItem
-import co.uk.arties.domain.models.WishlistItem
 import co.uk.arties.presentation.customer.main.cart.CartUiState
 import co.uk.arties.presentation.customer.main.feed.FeedUiState
 import co.uk.arties.presentation.customer.main.home.HomeUiState
+import co.uk.arties.presentation.customer.main.wishlist.WishlistUiState
 
 
 val dummyCategory = HomeItem(
@@ -111,24 +109,15 @@ val dummyCartUiState = CartUiState(
     exception = null
 )
 
-val dummyWishlistItem = WishlistItem(
-    id = 87645,
-    title = "Elegant Chair",
-    description = "Elegant Chair with modern design",
-    price = 149.99,
-    isLiked = true,
-    image = listOf(R.drawable.dummy_product_image)
-)
-
-/*val dummyWishlistUiState = WishlistUiState(
+val dummyWishlistUiState = WishlistUiState(
     isLoading = false,
     wishlistData = listOf(
-        dummyWishlistItem,
-        dummyWishlistItem,
-        dummyWishlistItem,
-        dummyWishlistItem,
-        dummyWishlistItem,
-        dummyWishlistItem
+        dummyProduct,
+        dummyProduct,
+        dummyProduct,
+        dummyProduct,
+        dummyProduct,
+        dummyProduct
     ),
     exception = null
-)*/
+)

@@ -9,5 +9,6 @@ data class Feed(
     val createdAt: String,
     val upvote: Int,
     val downvote: Int,
-    val mediaURLs: List<String>
+    val mediaURLs: List<String>,
+    var isLiked: Boolean = false
 )

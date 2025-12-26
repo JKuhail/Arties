@@ -134,8 +134,14 @@ fun FeedItem(
             ) {
                 Icon(
                     modifier = Modifier
-                        .size(24.dp),
-                    painter = painterResource(id = R.drawable.ic_arrow_up),
+                        .size(20.dp),
+                    painter = painterResource(
+                        id =
+                            if (feed?.isLiked == true)
+                                R.drawable.ic_like_filled
+                            else
+                                R.drawable.ic_like_outlined
+                    ),
                     contentDescription = null
                 )
                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
