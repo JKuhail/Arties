@@ -45,10 +45,10 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-    @PreviewLightDark
-    @Composable
-    fun GreetingPreview() {
-        ArtiesTheme {
-            HomeScreen()
-        }
+@PreviewLightDark
+@Composable
+fun GreetingPreview() {
+    ArtiesTheme {
+        HomeScreen(state = dummyHomeUiState)
     }
+}

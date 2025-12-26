@@ -1,14 +1,12 @@
 package co.uk.arties.presentation.customer.main.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -28,7 +26,7 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    state: HomeUiState? = dummyHomeUiState,
+    state: HomeUiState?,
     onEvent: (HomeEvent) -> Unit = {}
 ) {
     Column(
@@ -43,7 +41,8 @@ fun HomeScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize(),
-            contentPadding = PaddingValues(vertical = 16.dp)
+            contentPadding = PaddingValues(vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
                 HomeHorizontalList(homeCategory = dummyArtistsHomeCategory) {
@@ -53,45 +52,28 @@ fun HomeScreen(
                 }
             }
             item {
-                Spacer(modifier = Modifier.padding(vertical = 16.dp))
-            }
-            item {
                 HomeHorizontalList(homeCategory = dummyHomeCategories) {
                     CategoryItem(category = it) { id ->
                         onEvent(HomeEvent.CategoryClicked(id))
                     }
                 }
             }
-            item {
-                Spacer(modifier = Modifier.padding(vertical = 16.dp))
-
-            }
-            item {
-                HomeHorizontalList(homeCategory = dummyHomeCategory) {
+            items(
+                items = state?.homeData?.homeCategories ?: emptyList(),
+            ) { category ->
+                HomeHorizontalList(homeCategory = category) { product ->
                     ProductItem(
-                        product = it,
-                        onProductClicked = { id ->
-                            onEvent(HomeEvent.ProductClicked(id))
+                        product = product,
+                        onProductClicked = { productId ->
+                            onEvent(HomeEvent.ProductClicked(productId))
                         },
-                        onLikeClicked = { id ->
-                            onEvent(HomeEvent.LikeClicked(id))
-                        }
-                    )
-                }
-            }
-            item {
-                Spacer(modifier = Modifier.padding(vertical = 16.dp))
-
-            }
-            item {
-                HomeHorizontalList(homeCategory = dummyHomeCategory) {
-                    ProductItem(
-                        product = it,
-                        onProductClicked = { id ->
-                            onEvent(HomeEvent.ProductClicked(id))
-                        },
-                        onLikeClicked = { id ->
-                            onEvent(HomeEvent.LikeClicked(id))
+                        onLikeClicked = { productId ->
+                            onEvent(
+                                HomeEvent.LikeClicked(
+                                    categoryId = category.id,
+                                    productId = productId
+                                )
+                            )
                         }
                     )
                 }
@@ -104,6 +86,8 @@ fun HomeScreen(
 @Composable
 private fun HomeScreenPreview() {
     ArtiesTheme {
-        HomeScreen()
+        HomeScreen(
+            state = dummyHomeUiState
+        )
     }
 }

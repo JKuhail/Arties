@@ -48,7 +48,7 @@ fun CartScreen(
                 vertical = 16.dp,
                 horizontal = 16.dp
             ),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(cartUiState?.cartData ?: emptyList()) {
                 CartItem(cartItem = it)

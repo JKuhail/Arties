@@ -42,24 +42,44 @@ val dummyArtist = HomeItem(
 val dummyHomeCategory = HomeCategory(
     id = 1,
     title = "Chairs",
-    homeItems = listOf(dummyProduct, dummyProduct, dummyProduct, dummyProduct)
+    homeItems = listOf(
+        dummyProduct.copy(id = 1),
+        dummyProduct.copy(id = 2),
+        dummyProduct.copy(id = 3),
+        dummyProduct.copy(id = 4)
+    )
 )
 
 val dummyArtistsHomeCategory = HomeCategory(
     id = 1,
     title = "Featured Artists",
-    homeItems = listOf(dummyArtist, dummyArtist, dummyArtist, dummyArtist, dummyArtist)
+    homeItems = listOf(
+        dummyArtist.copy(id = 1),
+        dummyArtist.copy(id = 2),
+        dummyArtist.copy(id = 3),
+        dummyArtist.copy(id = 4),
+        dummyArtist.copy(id = 5)
+    )
 )
 
 val dummyHomeCategories = HomeCategory(
     id = 1,
     title = "Categories",
-    homeItems = listOf(dummyCategory, dummyCategory, dummyCategory, dummyCategory)
+    homeItems = listOf(
+        dummyCategory.copy(id = 1),
+        dummyCategory.copy(id = 2),
+        dummyCategory.copy(id = 3),
+        dummyCategory.copy(id = 4)
+    )
 )
 
 val dummyHome = Home(
     notificationsCount = 5,
-    homeCategories = listOf(dummyHomeCategory, dummyHomeCategory, dummyHomeCategory)
+    homeCategories = listOf(
+        dummyHomeCategory.copy(id = 1),
+        dummyHomeCategory.copy(id = 2),
+        dummyHomeCategory.copy(id = 3)
+    )
 )
 
 val dummyHomeUiState = HomeUiState(

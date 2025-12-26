@@ -35,7 +35,7 @@ fun ProductItem(
     modifier: Modifier = Modifier,
     product: HomeItem,
     onProductClicked: (id: Int) -> Unit = {},
-    onLikeClicked: (id: Int) -> Unit = {}
+    onLikeClicked: (productId: Int) -> Unit = { }
 ) {
     Column(
         modifier = modifier

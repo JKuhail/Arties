@@ -8,7 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import co.uk.arties.presentation.customer.main.cart.CartScreen
 import co.uk.arties.presentation.customer.main.feed.FeedScreen
-import co.uk.arties.presentation.customer.main.home.HomeScreen
+import co.uk.arties.presentation.customer.main.home.HomeRoute
 import co.uk.arties.presentation.customer.main.wishlist.WishlistScreen
 
 @Composable
@@ -29,7 +29,7 @@ fun NavGraph(
             startDestination = NavRoutes.Customer.Home.route
         ) {
             composable(NavRoutes.Customer.Home.route) {
-                HomeScreen()
+                HomeRoute()
             }
             composable(NavRoutes.Customer.Feed.route) {
                 FeedScreen()

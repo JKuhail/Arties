@@ -65,7 +65,7 @@ fun HomeHorizontalList(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             contentPadding = PaddingValues(horizontal = 16.dp)
         ) {
-            items(homeCategory.homeItems) { item ->
+            items(items = homeCategory.homeItems, key = { it.id }) { item ->
                 composable(item)
             }
         }

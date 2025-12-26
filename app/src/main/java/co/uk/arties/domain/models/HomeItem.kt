@@ -6,7 +6,7 @@ data class HomeItem(
     val artist: String,
     val price: Double,
     val image: Int,
-    val isLiked: Boolean
+    var isLiked: Boolean
 )
 
 data class ProductDetails(
