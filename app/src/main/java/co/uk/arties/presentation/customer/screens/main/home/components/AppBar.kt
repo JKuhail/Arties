@@ -19,9 +19,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -38,8 +42,14 @@ import co.uk.arties.ui.theme.ArtiesTheme
 fun AppBar(
     modifier: Modifier = Modifier,
     uiState: HomeUiState? = null,
-    onEvent: (HomeEvent) -> Unit = {}
+    onEvent: (HomeEvent) -> Unit = {},
+    textFieldEnabled: Boolean = false
 ) {
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        if (textFieldEnabled)
+            focusRequester.requestFocus()
+    }
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -135,11 +145,12 @@ fun AppBar(
                     .weight(1f)
             ) {
                 TextField(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester),
                     value = "",
-                    readOnly = true,
-                    enabled = false,
+                    enabled = textFieldEnabled,
                     onValueChange = { },
-                    modifier = Modifier.fillMaxWidth(),
                     maxLines = 1,
                     placeholder = {
                         Text(

@@ -15,7 +15,7 @@ import co.uk.arties.presentation.customer.screens.main.wishlist.WishlistUiState
 val dummyCategory = HomeItem(
     id = 1,
     title = "Shirts",
-    image = R.drawable.dummy_product_image,
+    image = R.drawable.dummy_shirt,
     artist = "Luna Art Studio",
     price = 19.99,
     isLiked = false

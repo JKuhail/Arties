@@ -54,7 +54,8 @@ class MainActivity : ComponentActivity() {
         NavRoutes.Customer.Home.route,
         NavRoutes.Customer.Feed.route,
         NavRoutes.Customer.Cart.route,
-        NavRoutes.Customer.Wishlist.route
+        NavRoutes.Customer.Wishlist.route,
+        NavRoutes.Customer.Search.route
     )
 }
 
