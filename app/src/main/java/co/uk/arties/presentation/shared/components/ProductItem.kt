@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -70,9 +71,32 @@ fun ProductItem(
             overflow = TextOverflow.Ellipsis,
             maxLines = 2
         )
+        Spacer(modifier = Modifier.padding(vertical = 2.dp))
         Row(
             modifier = Modifier
-                .padding(all = 8.dp)
+                .padding(horizontal = 8.dp)
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                modifier = Modifier.size(12.dp),
+                painter = painterResource(R.drawable.ic_star),
+                contentDescription = null,
+                tint = Color.Unspecified
+            )
+            Text(
+                modifier = Modifier.padding(horizontal = 4.dp),
+                text = "4.2 (12 Reviews)",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 2
+            )
+
+        }
+        Row(
+            modifier = Modifier
+                .padding(bottom = 8.dp, start = 8.dp, end = 8.dp)
                 .fillMaxWidth()
                 .align(Alignment.End),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -98,7 +122,12 @@ fun ProductItem(
                             else
                                 R.drawable.ic_like_outlined
                     ),
-                    contentDescription = null
+                    contentDescription = null,
+                    tint =
+                        if (product.isLiked)
+                            MaterialTheme.colorScheme.errorContainer
+                        else
+                            MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
