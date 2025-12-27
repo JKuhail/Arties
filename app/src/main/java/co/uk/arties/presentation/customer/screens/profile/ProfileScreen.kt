@@ -40,7 +40,9 @@ fun ProfileScreen(modifier: Modifier = Modifier) {
                 .fillMaxSize()
                 .background(color = MaterialTheme.colorScheme.background)
         ) {
-            SecondaryAppBar(title = R.string.profile_screen_title)
+            SecondaryAppBar(title = R.string.profile_screen_title) {
+                //todo: onBackPressed()
+            }
             Column(
                 modifier = Modifier
                     .padding(horizontal = 16.dp)

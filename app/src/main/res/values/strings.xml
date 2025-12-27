@@ -49,4 +49,8 @@
     <string name="profile_screen_about">About us</string>
     <string name="profile_screen_delete">Delete account</string>
     <string name="profile_screen_logout">Logout</string>
+
+    <!-- Notifications -->
+    <string name="notifications_screen_title">Notifications</string>
+
 </resources>
