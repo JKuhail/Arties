@@ -1,7 +1,6 @@
 package co.uk.arties.presentation.customer.screens.profile
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Column
@@ -15,8 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,8 +26,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import co.uk.arties.R
 import co.uk.arties.presentation.customer.screens.profile.components.ProfileOption
+import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.presentation.shared.components.SecondaryAppBar
 import co.uk.arties.ui.theme.ArtiesTheme
+import co.uk.arties.utils.clickable
 
 @Composable
 fun ProfileScreen(modifier: Modifier = Modifier) {
@@ -66,12 +65,9 @@ fun ProfileScreen(modifier: Modifier = Modifier) {
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    IconButton(
+                    MainIconButton(
                         onClick = {  },
                         shape = RoundedCornerShape(50.dp),
-                        colors = IconButtonDefaults.iconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                        ),
                         modifier = Modifier
                             .size(64.dp)
                     ) {

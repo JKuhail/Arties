@@ -3,7 +3,6 @@ package co.uk.arties.presentation.customer.screens.profile.components
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,6 +25,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.ui.theme.ArtiesTheme
+import co.uk.arties.utils.clickable
 
 @Composable
 fun ProfileOption(

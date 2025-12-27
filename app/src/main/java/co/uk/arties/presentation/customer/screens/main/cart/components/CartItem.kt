@@ -2,7 +2,6 @@ package co.uk.arties.presentation.customer.screens.main.cart.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,7 +30,9 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyCartItem
 import co.uk.arties.domain.models.CartItem
+import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.ui.theme.ArtiesTheme
+import co.uk.arties.utils.clickable
 
 @Composable
 fun CartItem(
@@ -95,7 +95,7 @@ fun CartItem(
                     .align(Alignment.BottomEnd),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                FilledIconButton(
+                MainIconButton(
                     onClick = { },
                     shape = MaterialTheme.shapes.medium,
                     modifier = Modifier
@@ -118,7 +118,7 @@ fun CartItem(
                     textAlign = TextAlign.Center
                 )
 
-                FilledIconButton(
+                MainIconButton(
                     onClick = { },
                     shape = MaterialTheme.shapes.medium,
                     modifier = Modifier

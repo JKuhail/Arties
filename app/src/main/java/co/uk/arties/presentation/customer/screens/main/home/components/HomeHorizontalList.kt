@@ -1,7 +1,6 @@
 package co.uk.arties.presentation.customer.screens.main.home.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,6 +24,7 @@ import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.presentation.customer.screens.main.home.HomeEvent
 import co.uk.arties.ui.theme.ArtiesTheme
+import co.uk.arties.utils.clickable
 
 @Composable
 fun HomeHorizontalList(

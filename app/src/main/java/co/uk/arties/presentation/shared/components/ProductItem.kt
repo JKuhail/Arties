@@ -2,7 +2,6 @@ package co.uk.arties.presentation.shared.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,6 +25,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyProduct
+import co.uk.arties.utils.clickable
 import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.ui.theme.ArtiesTheme
 
@@ -84,10 +83,11 @@ fun ProductItem(
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            FilledIconButton(
+            MainIconButton(
+                modifier = Modifier
+                    .size(36.dp),
                 onClick = { onLikeClicked(product.id) },
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.size(36.dp)
+                shape = MaterialTheme.shapes.medium
             ) {
                 Icon(
                     modifier = Modifier.size(20.dp),

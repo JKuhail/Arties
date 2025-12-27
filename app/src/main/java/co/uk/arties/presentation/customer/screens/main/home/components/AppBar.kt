@@ -1,7 +1,6 @@
 package co.uk.arties.presentation.customer.screens.main.home.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,8 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -36,7 +33,9 @@ import co.uk.arties.R
 import co.uk.arties.core.dummyHomeUiState
 import co.uk.arties.presentation.customer.screens.main.home.HomeEvent
 import co.uk.arties.presentation.customer.screens.main.home.HomeUiState
+import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.ui.theme.ArtiesTheme
+import co.uk.arties.utils.clickable
 
 @Composable
 fun AppBar(
@@ -78,12 +77,9 @@ fun AppBar(
                     .align(Alignment.CenterEnd),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(
+                MainIconButton(
                     onClick = { onEvent(HomeEvent.NotificationIconClicked) },
                     shape = MaterialTheme.shapes.extraLarge,
-                    colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                    ),
                     modifier = Modifier
                         .size(36.dp)
                 ) {
@@ -114,12 +110,9 @@ fun AppBar(
                                     }*/
                 }
                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                IconButton(
+                MainIconButton(
                     onClick = { onEvent(HomeEvent.ProfileIconClicked) },
                     shape = MaterialTheme.shapes.extraLarge,
-                    colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                    ),
                     modifier = Modifier
                         .size(36.dp)
                 ) {
@@ -175,12 +168,9 @@ fun AppBar(
             }
 
             Spacer(Modifier.padding(horizontal = 4.dp))
-            IconButton(
+            MainIconButton(
                 onClick = { onEvent(HomeEvent.FilterIconClicked) },
                 shape = MaterialTheme.shapes.small,
-                colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                ),
                 modifier = Modifier.size(56.dp)
 
             ) {
