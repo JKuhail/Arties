@@ -38,6 +38,9 @@
     <string name="cart_screen_total">Total Price:</string>
     <string name="cart_screen_checkout">Checkout</string>
 
+    <string name="cart_item_small">S</string>
+    <string name="cart_item_large">L</string>
+
     <!-- Profile -->
     <string name="profile_screen_title">Profile</string>
     <string name="profile_screen_settings">Settings</string>

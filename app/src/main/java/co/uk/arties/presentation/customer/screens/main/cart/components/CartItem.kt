@@ -22,11 +22,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
@@ -61,14 +59,12 @@ fun CartItem(
             contentDescription = null,
             contentScale = ContentScale.Crop
         )
-        Spacer(modifier = Modifier.padding(horizontal = 8.dp))
-        Box(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .aspectRatio(1f)
-                    .padding(vertical = 8.dp)
-            ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(all = 8.dp)
+        ) {
+            Column(modifier = Modifier) {
                 Text(
                     text = cartItem.title,
                     style = MaterialTheme.typography.bodyLarge,
@@ -80,82 +76,95 @@ fun CartItem(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(modifier = Modifier.padding(vertical = 2.dp))
+                Spacer(modifier = Modifier.padding(vertical = 4.dp))
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        modifier = Modifier.size(12.dp),
-                        painter = painterResource(R.drawable.ic_star),
-                        contentDescription = null,
-                        tint = Color.Unspecified
+                    Box(
+                        modifier = Modifier
+                            .size(24.dp)
+                            .background(
+                                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                                shape = MaterialTheme.shapes.medium
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "XL",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(modifier = Modifier.padding(horizontal = 2.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(24.dp)
+                            .background(
+                                color = MaterialTheme.colorScheme.error,
+                                shape = MaterialTheme.shapes.medium
+                            )
                     )
-                    Text(
-                        modifier = Modifier.padding(horizontal = 4.dp),
-                        text = "4.2 (12 Reviews)",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                        overflow = TextOverflow.Ellipsis,
-                        maxLines = 2
-                    )
-
                 }
-                Spacer(modifier = Modifier.weight(1f))
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Bottom
+            ) {
                 Text(
                     text = "£${cartItem.price}",
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-            }
-            Row(
-                modifier = Modifier
-                    .padding(all = 8.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                        shape = MaterialTheme.shapes.large
-                    )
-                    .align(Alignment.BottomEnd),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                MainIconButton(
-                    onClick = { },
-                    shape = MaterialTheme.shapes.medium,
+                Spacer(modifier = Modifier.weight(1f))
+                Row(
                     modifier = Modifier
-                        .size(36.dp)
+                        .background(
+                            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            shape = MaterialTheme.shapes.large
+                        ),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_minus),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                    MainIconButton(
+                        onClick = { },
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier
+                            .size(36.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_minus),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
 
-                Text(
-                    modifier = Modifier
-                        .heightIn(min = 36.dp)
-                        .widthIn(min = 36.dp)
-                        .padding(all = 8.dp),
-                    text = cartItem.quantity.toString(),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    textAlign = TextAlign.Center
-                )
-
-                MainIconButton(
-                    onClick = { },
-                    shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier
-                        .size(36.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_plus),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    Text(
+                        modifier = Modifier
+                            .heightIn(min = 36.dp)
+                            .widthIn(min = 36.dp)
+                            .padding(all = 8.dp),
+                        text = cartItem.quantity.toString(),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Center
                     )
+
+                    MainIconButton(
+                        onClick = { },
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier
+                            .size(36.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_plus),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
+
         }
 
     }
