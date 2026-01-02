@@ -13,15 +13,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import co.uk.arties.ui.theme.ArtiesTheme
 
 @Composable
-fun PageIndicator(
+fun PagerIndicator(
     modifier: Modifier = Modifier,
     pagesCount: Int,
     selectedPage: Int,
-    selectedColor: Color = MaterialTheme.colorScheme.primary,
-    unselectedColor: Color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
+    selectedColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+    unselectedColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.3f)
 ) {
     Row(
         modifier = modifier,
@@ -32,10 +34,18 @@ fun PageIndicator(
             Box(
                 modifier = Modifier
                     .padding(horizontal = 2.dp)
-                    .size(7.dp)
+                    .size(12.dp)
                     .clip(CircleShape)
                     .background(if (page == selectedPage) selectedColor else unselectedColor)
             )
         }
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun PagerIndicatorPreview() {
+    ArtiesTheme {
+        PagerIndicator(pagesCount = 3, selectedPage = 0)
     }
 }

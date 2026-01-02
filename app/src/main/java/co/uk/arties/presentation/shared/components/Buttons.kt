@@ -68,9 +68,6 @@ fun SecondaryButton(
             width = 1.dp,
             color = MaterialTheme.colorScheme.outline
         ),
-        colors = ButtonDefaults.outlinedButtonColors(
-
-        ),
         shape = MaterialTheme.shapes.medium,
         onClick = debouncedClick
     ) {

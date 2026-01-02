@@ -56,4 +56,10 @@
     <!-- Notifications -->
     <string name="notifications_screen_title">Notifications</string>
 
+    <!-- Product -->
+    <string name="product_follow">Follow</string>
+    <string name="product_buy_now">Buy Now</string>
+    <string name="product_add_to_cart">Add to cart</string>
+    <string name="product_related_products">Related Products</string>
+
 </resources>

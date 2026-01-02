@@ -34,6 +34,7 @@ import co.uk.arties.ui.theme.ArtiesTheme
 fun ProductItem(
     modifier: Modifier = Modifier,
     product: HomeItem,
+    backgroundColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     onProductClicked: (id: Int) -> Unit = {},
     onLikeClicked: (productId: Int) -> Unit = { }
 ) {
@@ -41,7 +42,7 @@ fun ProductItem(
         modifier = modifier
             .width(width = 180.dp)
             .background(
-                color = MaterialTheme.colorScheme.surfaceContainer,
+                color = backgroundColor,
                 shape = MaterialTheme.shapes.large
             )
             .clip(shape = MaterialTheme.shapes.large)
