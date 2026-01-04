@@ -25,7 +25,7 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun SecondaryAppBar(
     modifier: Modifier = Modifier,
-    @StringRes title: Int = R.string.app_name,
+    @StringRes title: String = stringResource(R.string.app_name),
     onBackClick: (() -> Unit)? = null
 ) {
     Box(
@@ -58,7 +58,7 @@ fun SecondaryAppBar(
 
         Text(
             modifier = Modifier.align(Alignment.Center),
-            text = stringResource(id = title),
+            text = title,
             style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Medium),
             color = MaterialTheme.colorScheme.onSurface
         )

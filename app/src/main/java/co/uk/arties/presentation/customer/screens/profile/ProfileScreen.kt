@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -39,7 +40,7 @@ fun ProfileScreen(modifier: Modifier = Modifier) {
                 .fillMaxSize()
                 .background(color = MaterialTheme.colorScheme.background)
         ) {
-            SecondaryAppBar(title = R.string.profile_screen_title) {
+            SecondaryAppBar(title = stringResource(R.string.profile_screen_title)) {
                 //todo: onBackPressed()
             }
             Column(
@@ -66,7 +67,7 @@ fun ProfileScreen(modifier: Modifier = Modifier) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     MainIconButton(
-                        onClick = {  },
+                        onClick = { },
                         shape = RoundedCornerShape(50.dp),
                         modifier = Modifier
                             .size(64.dp)

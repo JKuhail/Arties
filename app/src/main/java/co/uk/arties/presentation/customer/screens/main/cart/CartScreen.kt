@@ -38,7 +38,7 @@ fun CartScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        SecondaryAppBar(title = R.string.home_nav_cart)
+        SecondaryAppBar(title = stringResource(R.string.home_nav_cart))
 
         LazyColumn(
             modifier = Modifier

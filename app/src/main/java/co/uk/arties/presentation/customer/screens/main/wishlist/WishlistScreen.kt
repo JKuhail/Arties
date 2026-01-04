@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
@@ -30,7 +31,7 @@ fun WishlistScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        SecondaryAppBar(title = R.string.home_nav_wishlist)
+        SecondaryAppBar(title = stringResource(R.string.home_nav_wishlist))
 
         LazyVerticalGrid(
             modifier = Modifier
@@ -51,7 +52,6 @@ fun WishlistScreen(
 
         }
     }
-
 }
 
 @PreviewLightDark
