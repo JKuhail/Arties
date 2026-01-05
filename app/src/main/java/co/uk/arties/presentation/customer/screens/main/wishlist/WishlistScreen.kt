@@ -23,7 +23,7 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun WishlistScreen(
     modifier: Modifier = Modifier,
-    wishlistUiState: WishlistUiState? = dummyWishlistUiState,
+    state: WishlistUiState? = dummyWishlistUiState,
     onEvent: (WishlistEvent) -> Unit = {}
 ) {
     Column(
@@ -45,11 +45,17 @@ fun WishlistScreen(
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(
-                items = wishlistUiState?.wishlistData ?: emptyList(),
+                items = state?.wishlistData ?: emptyList(),
             ) {
-                ProductItem(product = it.copy(isLiked = true))
+                ProductItem(
+                    product = it.copy(isLiked = true),
+                    onProductClicked = { id ->
+                        onEvent(WishlistEvent.OnItemClicked(id))
+                    },
+                    onLikeClicked = { id ->
+                        onEvent(WishlistEvent.OnItemRemoved(id))
+                    })
             }
-
         }
     }
 }
