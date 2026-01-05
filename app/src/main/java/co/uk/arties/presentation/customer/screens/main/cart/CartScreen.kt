@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -29,8 +30,17 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun CartScreen(
     modifier: Modifier = Modifier,
-    cartUiState: CartUiState? = dummyCartUiState
+    cartUiState: CartUiState? = dummyCartUiState,
+    onEvent: (CartEvent) -> Unit = {}
 ) {
+
+    val totalPrice = rememberSaveable(cartUiState?.cartData) {
+        String.format(
+            "%.2f",
+            cartUiState?.cartData?.sumOf { it.price * it.quantity } ?: 0.0
+        )
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -48,8 +58,14 @@ fun CartScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            items(cartUiState?.cartData ?: emptyList()) {
-                CartItem(cartItem = it)
+            items(
+                items = cartUiState?.cartData ?: emptyList(),
+                key = { it.id }
+            ) {
+                CartItem(
+                    cartItem = it,
+                    onEvent = onEvent
+                )
             }
         }
         Row(
@@ -73,7 +89,7 @@ fun CartScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "£${cartUiState?.totalPrice}",
+                    text = "£$totalPrice",
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -83,7 +99,7 @@ fun CartScreen(
                 text = R.string.cart_screen_checkout,
                 icon = R.drawable.ic_cart
             ) {
-                //todo: navigate to checkout screen
+                onEvent(CartEvent.OnCheckoutClicked)
             }
         }
     }

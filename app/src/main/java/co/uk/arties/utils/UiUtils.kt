@@ -34,7 +34,7 @@ fun Modifier.clickable(
  */
 @Composable
 fun rememberDebouncedClick(
-    debounceTime: Long = 1000L,
+    debounceTime: Long = 400L,
     onClick: () -> Unit
 ): () -> Unit {
     var lastClickTime by remember { mutableLongStateOf(0L) }

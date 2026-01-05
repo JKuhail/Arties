@@ -16,12 +16,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
@@ -30,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyCartItem
 import co.uk.arties.domain.models.CartItem
+import co.uk.arties.presentation.customer.screens.main.cart.CartEvent
 import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
@@ -37,7 +40,8 @@ import co.uk.arties.utils.clickable
 @Composable
 fun CartItem(
     modifier: Modifier = Modifier,
-    cartItem: CartItem
+    cartItem: CartItem,
+    onEvent: (CartEvent) -> Unit = {}
 ) {
     Row(
         modifier = modifier
@@ -48,7 +52,9 @@ fun CartItem(
                 shape = MaterialTheme.shapes.large
             )
             .clip(shape = MaterialTheme.shapes.large)
-            .clickable {},
+            .clickable {
+                onEvent(CartEvent.OnProductClicked(cartItem.id))
+            },
     ) {
         Image(
             modifier = Modifier
@@ -127,15 +133,24 @@ fun CartItem(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     MainIconButton(
-                        onClick = { },
-                        shape = MaterialTheme.shapes.medium,
+                        onClick = {
+                            onEvent(CartEvent.OnQuantityDecreased(cartItem.id))
+                        },
+                        enabled = cartItem.quantity > 1,
+                        shape = MaterialTheme.shapes.large,
+                        colors = IconButtonDefaults.iconButtonColors(
+                            containerColor = Color.Unspecified
+                        ),
                         modifier = Modifier
                             .size(36.dp)
                     ) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_minus),
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            tint = if (cartItem.quantity > 1)
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            else
+                                Color.Unspecified
                         )
                     }
 
@@ -151,8 +166,13 @@ fun CartItem(
                     )
 
                     MainIconButton(
-                        onClick = { },
-                        shape = MaterialTheme.shapes.medium,
+                        onClick = {
+                            onEvent(CartEvent.OnQuantityIncreased(cartItem.id))
+                        },
+                        shape = MaterialTheme.shapes.large,
+                        colors = IconButtonDefaults.iconButtonColors(
+                            containerColor = Color.Unspecified
+                        ),
                         modifier = Modifier
                             .size(36.dp)
                     ) {
@@ -164,9 +184,7 @@ fun CartItem(
                     }
                 }
             }
-
         }
-
     }
 }
 

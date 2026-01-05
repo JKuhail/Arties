@@ -110,34 +110,33 @@ val dummyCartItem = CartItem(
     id = 87645,
     title = "Elegant Chair",
     description = "Elegant Chair with modern design",
-    price = 149.99,
+    price = 49.99,
     image = listOf(R.drawable.dummy_product_image),
-    quantity = 2
+    quantity = 1
 )
 
 val dummyCartUiState = CartUiState(
     isLoading = false,
     cartData = listOf(
-        dummyCartItem,
-        dummyCartItem,
-        dummyCartItem,
-        dummyCartItem,
-        dummyCartItem,
-        dummyCartItem
+        dummyCartItem.copy(id = 1),
+        dummyCartItem.copy(id = 2),
+        dummyCartItem.copy(id = 3),
+        dummyCartItem.copy(id = 4),
+        dummyCartItem.copy(id = 5),
+        dummyCartItem.copy(id = 6)
     ),
-    totalPrice = 149.99,
     exception = null
 )
 
 val dummyWishlistUiState = WishlistUiState(
     isLoading = false,
     wishlistData = listOf(
-        dummyProduct,
-        dummyProduct,
-        dummyProduct,
-        dummyProduct,
-        dummyProduct,
-        dummyProduct
+        dummyProduct.copy(id = 1),
+        dummyProduct.copy(id = 2),
+        dummyProduct.copy(id = 3),
+        dummyProduct.copy(id = 4),
+        dummyProduct.copy(id = 5),
+        dummyProduct.copy(id = 6)
     ),
     exception = null
 )

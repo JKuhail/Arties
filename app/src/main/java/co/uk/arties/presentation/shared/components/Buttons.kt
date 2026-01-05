@@ -105,6 +105,7 @@ fun TextButton(
 fun MainIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     shape: Shape = MaterialTheme.shapes.medium,
     colors: IconButtonColors = IconButtonDefaults.iconButtonColors(
         containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -117,6 +118,7 @@ fun MainIconButton(
         modifier = modifier,
         onClick = debouncedClick,
         shape = shape,
+        enabled = enabled,
         colors = colors,
         content = content
     )

@@ -8,7 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import co.uk.arties.presentation.customer.screens.artist.ArtistProfileScreen
 import co.uk.arties.presentation.customer.screens.category.CategoryScreen
-import co.uk.arties.presentation.customer.screens.main.cart.CartScreen
+import co.uk.arties.presentation.customer.screens.main.cart.CartRoute
 import co.uk.arties.presentation.customer.screens.main.feed.FeedScreen
 import co.uk.arties.presentation.customer.screens.main.home.HomeRoute
 import co.uk.arties.presentation.customer.screens.main.wishlist.WishlistRoute
@@ -41,7 +41,7 @@ fun NavGraph(
                 FeedScreen()
             }
             composable(NavRoutes.Customer.Cart.route) {
-                CartScreen()
+                CartRoute(navController = navController)
             }
             composable(NavRoutes.Customer.Wishlist.route) {
                 WishlistRoute(navController = navController)

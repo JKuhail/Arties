@@ -35,7 +35,7 @@ import co.uk.arties.presentation.customer.screens.product.components.ProductBott
 import co.uk.arties.presentation.customer.screens.product.components.ProductImagesSlider
 import co.uk.arties.presentation.customer.screens.product.components.ProductReviews
 import co.uk.arties.presentation.customer.screens.product.components.RelatedProducts
-import co.uk.arties.presentation.shared.components.ProductQuantity
+import co.uk.arties.presentation.customer.screens.product.components.ProductQuantity
 import co.uk.arties.presentation.shared.components.RadioButtonGroup
 import co.uk.arties.presentation.shared.components.SecondaryButton
 import co.uk.arties.presentation.shared.models.RadioItem

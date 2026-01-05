@@ -26,7 +26,6 @@ class WishlistViewModel : ViewModel() {
             WishlistUiState()
         )
 
-
     private val _effect = Channel<WishlistEffect>()
     val effect = _effect.receiveAsFlow()
 
@@ -34,7 +33,12 @@ class WishlistViewModel : ViewModel() {
     fun onEvent(event: WishlistEvent) {
         when (event) {
             is WishlistEvent.OnItemRemoved -> {
-                //todo: remove from wishlist
+                //todo: implement api request
+                _state.update { currentState ->
+                    currentState.copy(
+                        wishlistData = currentState.wishlistData?.filter { it.id != event.id }
+                    )
+                }
             }
 
             is WishlistEvent.OnItemClicked -> {
