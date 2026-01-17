@@ -19,6 +19,8 @@ import co.uk.arties.presentation.customer.screens.main.home.components.AppBar
 import co.uk.arties.presentation.customer.screens.main.home.components.ArtistItem
 import co.uk.arties.presentation.customer.screens.main.home.components.CategoryItem
 import co.uk.arties.presentation.customer.screens.main.home.components.HomeHorizontalList
+import co.uk.arties.presentation.customer.screens.main.home.state.HomeEvent
+import co.uk.arties.presentation.customer.screens.main.home.state.HomeUiState
 import co.uk.arties.presentation.shared.components.ProductItem
 import co.uk.arties.ui.theme.ArtiesTheme
 

@@ -3,6 +3,9 @@ package co.uk.arties.presentation.customer.screens.main.cart
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.uk.arties.core.dummyCartUiState
+import co.uk.arties.presentation.customer.screens.main.cart.state.CartEffect
+import co.uk.arties.presentation.customer.screens.main.cart.state.CartEvent
+import co.uk.arties.presentation.customer.screens.main.cart.state.CartUiState
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow

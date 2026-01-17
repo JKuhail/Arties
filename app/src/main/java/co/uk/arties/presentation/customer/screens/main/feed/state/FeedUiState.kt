@@ -1,4 +1,4 @@
-package co.uk.arties.presentation.customer.screens.main.feed
+package co.uk.arties.presentation.customer.screens.main.feed.state
 
 import co.uk.arties.domain.models.Feed
 

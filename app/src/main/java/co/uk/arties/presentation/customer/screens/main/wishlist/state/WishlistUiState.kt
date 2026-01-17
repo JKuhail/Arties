@@ -1,4 +1,4 @@
-package co.uk.arties.presentation.customer.screens.main.wishlist
+package co.uk.arties.presentation.customer.screens.main.wishlist.state
 
 import co.uk.arties.domain.models.HomeItem
 

@@ -31,8 +31,8 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyHomeUiState
-import co.uk.arties.presentation.customer.screens.main.home.HomeEvent
-import co.uk.arties.presentation.customer.screens.main.home.HomeUiState
+import co.uk.arties.presentation.customer.screens.main.home.state.HomeEvent
+import co.uk.arties.presentation.customer.screens.main.home.state.HomeUiState
 import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable

@@ -1,4 +1,4 @@
-package co.uk.arties.presentation.customer.screens.main.cart
+package co.uk.arties.presentation.customer.screens.main.cart.state
 
 import co.uk.arties.domain.models.CartItem
 

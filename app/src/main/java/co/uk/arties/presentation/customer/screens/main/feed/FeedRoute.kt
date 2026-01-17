@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import co.uk.arties.presentation.customer.screens.main.feed.state.FeedEffect
 import co.uk.arties.presentation.navigation.NavRoutes
 import org.koin.androidx.compose.koinViewModel
 

@@ -6,10 +6,10 @@ import co.uk.arties.domain.models.Feed
 import co.uk.arties.domain.models.Home
 import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.domain.models.HomeItem
-import co.uk.arties.presentation.customer.screens.main.cart.CartUiState
-import co.uk.arties.presentation.customer.screens.main.feed.FeedUiState
-import co.uk.arties.presentation.customer.screens.main.home.HomeUiState
-import co.uk.arties.presentation.customer.screens.main.wishlist.WishlistUiState
+import co.uk.arties.presentation.customer.screens.main.cart.state.CartUiState
+import co.uk.arties.presentation.customer.screens.main.feed.state.FeedUiState
+import co.uk.arties.presentation.customer.screens.main.home.state.HomeUiState
+import co.uk.arties.presentation.customer.screens.main.wishlist.state.WishlistUiState
 
 
 val dummyCategory = HomeItem(

@@ -1,4 +1,4 @@
-package co.uk.arties.presentation.customer.screens.main.home
+package co.uk.arties.presentation.customer.screens.main.home.state
 
 sealed class HomeEffect {
     object NavigateToProfile : HomeEffect()

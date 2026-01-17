@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyCartUiState
 import co.uk.arties.presentation.customer.screens.main.cart.components.CartItem
+import co.uk.arties.presentation.customer.screens.main.cart.state.CartEvent
+import co.uk.arties.presentation.customer.screens.main.cart.state.CartUiState
 import co.uk.arties.presentation.shared.components.MainButton
 import co.uk.arties.presentation.shared.components.SecondaryAppBar
 import co.uk.arties.ui.theme.ArtiesTheme

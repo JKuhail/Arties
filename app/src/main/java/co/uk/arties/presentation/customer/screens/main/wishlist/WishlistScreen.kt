@@ -16,6 +16,8 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyWishlistUiState
+import co.uk.arties.presentation.customer.screens.main.wishlist.state.WishlistEvent
+import co.uk.arties.presentation.customer.screens.main.wishlist.state.WishlistUiState
 import co.uk.arties.presentation.shared.components.ProductItem
 import co.uk.arties.presentation.shared.components.SecondaryAppBar
 import co.uk.arties.ui.theme.ArtiesTheme

@@ -22,7 +22,7 @@ import co.uk.arties.R
 import co.uk.arties.core.dummyArtistsHomeCategory
 import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.domain.models.HomeItem
-import co.uk.arties.presentation.customer.screens.main.home.HomeEvent
+import co.uk.arties.presentation.customer.screens.main.home.state.HomeEvent
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
 

@@ -1,4 +1,4 @@
-package co.uk.arties.presentation.customer.screens.main.wishlist
+package co.uk.arties.presentation.customer.screens.main.wishlist.state
 
 
 sealed class WishlistEffect {

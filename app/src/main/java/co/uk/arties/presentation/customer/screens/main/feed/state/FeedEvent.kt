@@ -1,4 +1,4 @@
-package co.uk.arties.presentation.customer.screens.main.feed
+package co.uk.arties.presentation.customer.screens.main.feed.state
 
 sealed class FeedEvent {
     class OnLikeClicked(val id: String) : FeedEvent()

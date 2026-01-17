@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyFeed
 import co.uk.arties.domain.models.Feed
-import co.uk.arties.presentation.customer.screens.main.feed.FeedEvent
+import co.uk.arties.presentation.customer.screens.main.feed.state.FeedEvent
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
 

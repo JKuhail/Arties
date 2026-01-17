@@ -1,4 +1,4 @@
-package co.uk.arties.presentation.customer.screens.main.cart
+package co.uk.arties.presentation.customer.screens.main.cart.state
 
 sealed class CartEvent {
     data class OnProductClicked(val productId: Int) : CartEvent()

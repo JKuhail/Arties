@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyCartItem
 import co.uk.arties.domain.models.CartItem
-import co.uk.arties.presentation.customer.screens.main.cart.CartEvent
+import co.uk.arties.presentation.customer.screens.main.cart.state.CartEvent
 import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable

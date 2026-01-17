@@ -16,6 +16,8 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyFeedUiState
 import co.uk.arties.presentation.customer.screens.main.feed.components.FeedItem
+import co.uk.arties.presentation.customer.screens.main.feed.state.FeedEvent
+import co.uk.arties.presentation.customer.screens.main.feed.state.FeedUiState
 import co.uk.arties.presentation.shared.components.SecondaryAppBar
 import co.uk.arties.ui.theme.ArtiesTheme
 

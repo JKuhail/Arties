@@ -3,7 +3,10 @@ package co.uk.arties.presentation.customer.screens.main.wishlist
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.uk.arties.core.dummyWishlistUiState
-import co.uk.arties.presentation.customer.screens.main.wishlist.WishlistEffect.*
+import co.uk.arties.presentation.customer.screens.main.wishlist.state.WishlistEffect
+import co.uk.arties.presentation.customer.screens.main.wishlist.state.WishlistEffect.*
+import co.uk.arties.presentation.customer.screens.main.wishlist.state.WishlistEvent
+import co.uk.arties.presentation.customer.screens.main.wishlist.state.WishlistUiState
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
