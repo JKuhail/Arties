@@ -22,7 +22,7 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun FeedScreen(
     modifier: Modifier = Modifier,
-    feedUiState: FeedUiState? = dummyFeedUiState,
+    state: FeedUiState? = dummyFeedUiState,
     onEvent: (FeedEvent) -> Unit = {}
 ) {
     Column(
@@ -41,7 +41,7 @@ fun FeedScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            items(feedUiState?.feedData ?: emptyList()) {
+            items(state?.feedData ?: emptyList()) {
                 FeedItem(
                     feed = it,
                     onEvent = onEvent

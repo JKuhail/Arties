@@ -9,7 +9,7 @@ import androidx.navigation.navigation
 import co.uk.arties.presentation.customer.screens.artist.ArtistProfileScreen
 import co.uk.arties.presentation.customer.screens.category.CategoryScreen
 import co.uk.arties.presentation.customer.screens.main.cart.CartRoute
-import co.uk.arties.presentation.customer.screens.main.feed.FeedScreen
+import co.uk.arties.presentation.customer.screens.main.feed.FeedRoute
 import co.uk.arties.presentation.customer.screens.main.home.HomeRoute
 import co.uk.arties.presentation.customer.screens.main.wishlist.WishlistRoute
 import co.uk.arties.presentation.customer.screens.notifications.NotificationsScreen
@@ -38,7 +38,7 @@ fun NavGraph(
                 HomeRoute(navController = navController)
             }
             composable(NavRoutes.Customer.Feed.route) {
-                FeedScreen()
+                FeedRoute(navController = navController)
             }
             composable(NavRoutes.Customer.Cart.route) {
                 CartRoute(navController = navController)

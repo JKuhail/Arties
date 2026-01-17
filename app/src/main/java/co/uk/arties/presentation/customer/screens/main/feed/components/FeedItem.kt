@@ -82,8 +82,7 @@ fun FeedItem(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
-
-            Icon(
+/*            Icon(
                 modifier = Modifier
                     .size(18.dp)
                     .clip(CircleShape)
@@ -92,8 +91,7 @@ fun FeedItem(
                 painter = painterResource(R.drawable.ic_more),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface
-            )
-
+            )*/
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -126,7 +124,7 @@ fun FeedItem(
         ) {
             Button(
                 modifier = Modifier.weight(1f),
-                onClick = { onEvent(FeedEvent.OnUpvoteClicked(feed?.id ?: "")) },
+                onClick = { onEvent(FeedEvent.OnLikeClicked(feed?.id ?: "")) },
                 shape = MaterialTheme.shapes.large,
 
                 contentPadding = PaddingValues(horizontal = 8.dp)
