@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class SearchViewModel : ViewModel() {
@@ -29,13 +30,15 @@ class SearchViewModel : ViewModel() {
     fun onEvent(event: SearchEvent) {
         when (event) {
             is SearchEvent.OnSearchQueryChanged -> {
-                // TODO: Handle search query changed
+                _state.update { it.copy(searchQuery = event.query) }
             }
+
             is SearchEvent.OnProductClicked -> {
                 viewModelScope.launch {
                     _effect.send(SearchEffect.NavigateToProduct(event.productId))
                 }
             }
+
             SearchEvent.OnBackClicked -> {
                 viewModelScope.launch {
                     _effect.send(SearchEffect.NavigateBack)
