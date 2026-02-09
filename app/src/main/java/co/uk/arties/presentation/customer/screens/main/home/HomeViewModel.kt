@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.uk.arties.core.dummyHome
 import co.uk.arties.presentation.customer.screens.main.home.state.HomeEffect
+import co.uk.arties.presentation.customer.screens.main.home.state.HomeEffect.*
 import co.uk.arties.presentation.customer.screens.main.home.state.HomeEvent
 import co.uk.arties.presentation.customer.screens.main.home.state.HomeUiState
 import kotlinx.coroutines.channels.Channel
@@ -42,22 +43,22 @@ class HomeViewModel : ViewModel() {
         when (event) {
             is HomeEvent.CategoryClicked -> {
                 viewModelScope.launch {
-                    _effect.send(HomeEffect.NavigateToCategory(event.categoryId))
+                    _effect.send(NavigateToCategory(event.categoryId))
                 }
             }
             is HomeEvent.ArtistClicked -> {
                 viewModelScope.launch {
-                    _effect.send(HomeEffect.NavigateToArtistProfile(event.artistId))
+                    _effect.send(NavigateToArtistProfile(event.artistId))
                 }
             }
             is HomeEvent.FilterIconClicked -> {
                 viewModelScope.launch {
-                    _effect.send(HomeEffect.NavigateToSearch)
+                    _effect.send(NavigateToSearch)
                 }
             }
             is HomeEvent.SearchIconClicked -> {
                 viewModelScope.launch {
-                    _effect.send(HomeEffect.NavigateToSearch)
+                    _effect.send(NavigateToSearch)
                 }
             }
             is HomeEvent.LikeClicked -> {
@@ -69,22 +70,22 @@ class HomeViewModel : ViewModel() {
             }
             is HomeEvent.NotificationIconClicked -> {
                 viewModelScope.launch {
-                    _effect.send(HomeEffect.NavigateToNotifications)
+                    _effect.send(NavigateToNotifications)
                 }
             }
             is HomeEvent.ProductClicked -> {
                 viewModelScope.launch {
-                    _effect.send(HomeEffect.NavigateToProduct(event.productId))
+                    _effect.send(NavigateToProduct(event.productId))
                 }
             }
             is HomeEvent.ProfileIconClicked -> {
                 viewModelScope.launch {
-                    _effect.send(HomeEffect.NavigateToProfile)
+                    _effect.send(NavigateToProfile)
                 }
             }
             is HomeEvent.SeeMoreClicked -> {
                 viewModelScope.launch {
-                    _effect.send(HomeEffect.NavigateToCategory(event.categoryId))
+                    _effect.send(NavigateToCategory(event.categoryId))
                 }
             }
         }

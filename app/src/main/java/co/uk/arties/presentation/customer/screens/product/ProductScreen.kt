@@ -30,12 +30,15 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyHomeCategory
+import co.uk.arties.core.dummyProductDetails
 import co.uk.arties.presentation.customer.screens.product.components.ProductAppBar
 import co.uk.arties.presentation.customer.screens.product.components.ProductBottomActions
 import co.uk.arties.presentation.customer.screens.product.components.ProductImagesSlider
 import co.uk.arties.presentation.customer.screens.product.components.ProductReviews
 import co.uk.arties.presentation.customer.screens.product.components.RelatedProducts
 import co.uk.arties.presentation.customer.screens.product.components.ProductQuantity
+import co.uk.arties.presentation.customer.screens.product.state.ProductEvent
+import co.uk.arties.presentation.customer.screens.product.state.ProductUiState
 import co.uk.arties.presentation.shared.components.RadioButtonGroup
 import co.uk.arties.presentation.shared.components.SecondaryButton
 import co.uk.arties.presentation.shared.models.RadioItem
@@ -45,11 +48,8 @@ import co.uk.arties.utils.clickable
 @Composable
 fun ProductScreen(
     modifier: Modifier = Modifier,
-    images: List<Int> = mutableListOf(
-        R.drawable.dummy_product_image,
-        R.drawable.dummy_product_image,
-        R.drawable.dummy_product_image
-    )
+    uiState: ProductUiState,
+    onEvent: (ProductEvent) -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
     val headerHeight = 360.dp
@@ -75,7 +75,10 @@ fun ProductScreen(
             ) {
                 ProductImagesSlider(
                     modifier = Modifier.fillMaxSize(),
-                    images = images
+                    images = uiState.productData?.image ?: emptyList(),
+                    onImageClicked = {
+                        onEvent(ProductEvent.OnImageClicked(it.toString()))
+                    }
                 )
             }
 
@@ -96,7 +99,9 @@ fun ProductScreen(
                                 topEnd = 12.dp,
                             )
                         )
-                        .clickable {}
+                        .clickable {
+                            onEvent(ProductEvent.OnReviewsClicked(uiState.productData?.id ?: 0))
+                        }
                         .padding(all = 16.dp)
                 ) {
                     Row(
@@ -134,7 +139,13 @@ fun ProductScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(color = MaterialTheme.colorScheme.surfaceContainerHighest)
-                        .clickable {}
+                        .clickable {
+                            onEvent(
+                                ProductEvent.OnArtistClicked(
+                                    uiState.productData?.artistId ?: 0
+                                )
+                            )
+                        }
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -170,7 +181,14 @@ fun ProductScreen(
                     }
                     Spacer(modifier = Modifier.weight(1f))
                     SecondaryButton(
-                        text = R.string.product_follow
+                        text = R.string.product_follow,
+                        onClick = {
+                            onEvent(
+                                ProductEvent.OnFollowClicked(
+                                    uiState.productData?.artistId ?: 0
+                                )
+                            )
+                        }
                     )
                 }
                 Spacer(
@@ -246,7 +264,18 @@ fun ProductScreen(
             }
             Spacer(modifier = Modifier.padding(vertical = 40.dp))
         }
-        ProductAppBar(modifier = Modifier.align(Alignment.TopCenter))
+        ProductAppBar(
+            modifier = Modifier.align(Alignment.TopCenter),
+            onBackClicked = { onEvent(ProductEvent.OnBackClicked) },
+            onLikeClicked = { onEvent(ProductEvent.OnLikeClicked(uiState.productData?.id ?: 0)) },
+            onShareClicked = {
+                onEvent(
+                    ProductEvent.OnShareClicked(
+                        uiState.productData?.shareUrl ?: ""
+                    )
+                )
+            }
+        )
         ProductBottomActions(modifier = Modifier.align(Alignment.BottomCenter))
     }
 }
@@ -257,10 +286,8 @@ fun ProductScreen(
 private fun ProductScreenPreview() {
     ArtiesTheme {
         ProductScreen(
-            images = mutableListOf(
-                R.drawable.dummy_product_image,
-                R.drawable.dummy_product_image,
-                R.drawable.dummy_product_image
+            uiState = ProductUiState(
+                productData = dummyProductDetails
             )
         )
     }

@@ -1,4 +1,4 @@
-package co.uk.arties.presentation.customer.screens.category
+package co.uk.arties.presentation.customer.screens.category.state
 
 import co.uk.arties.domain.models.Category
 

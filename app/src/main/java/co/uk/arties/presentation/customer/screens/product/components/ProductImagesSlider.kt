@@ -22,11 +22,13 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.presentation.shared.components.PagerIndicator
 import co.uk.arties.ui.theme.ArtiesTheme
+import co.uk.arties.utils.clickable
 
 @Composable
 fun ProductImagesSlider(
     modifier: Modifier = Modifier,
-    images: List<Int> = emptyList() //todo: change to int when backend is ready
+    images: List<Int> = emptyList(), //todo: change to String when backend is ready
+    onImageClicked: (Int) -> Unit = {}
 ) {
     val pagerState = rememberPagerState(initialPage = 0) {
         images.size
@@ -44,7 +46,9 @@ fun ProductImagesSlider(
     ) {
         HorizontalPager(state = pagerState) { index ->
             Image(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clickable { onImageClicked(images[index]) },
                 painter = painterResource(id = images[index]),
                 contentDescription = null,
                 contentScale = ContentScale.Crop

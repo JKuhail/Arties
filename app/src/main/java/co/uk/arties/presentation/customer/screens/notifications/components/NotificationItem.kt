@@ -21,12 +21,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
+import co.uk.arties.domain.models.Notification
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
 
 @Composable
 fun NotificationItem(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    notification: Notification,
+    onClick: (Int) -> Unit
 ) {
     Column(
         modifier = modifier
@@ -36,7 +39,7 @@ fun NotificationItem(
                 shape = MaterialTheme.shapes.large
             )
             .clip(shape = MaterialTheme.shapes.large)
-            .clickable {}
+            .clickable { onClick(notification.id) }
             .padding(16.dp)
     ) {
         Row(
@@ -53,27 +56,27 @@ fun NotificationItem(
                     .size(46.dp)
             ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_inbox),
+                    painter = painterResource(id = notification.image),
                     contentDescription = "Notifications",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Spacer(modifier = Modifier.padding(horizontal = 8.dp))
             Text(
-                text = "New order received!",
+                text = notification.title,
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.primary
             )
         }
         Spacer(modifier = Modifier.padding(vertical = 4.dp))
         Text(
-            text = "Free shipping on all orders today only! Make your home shine with new furniture, no extra fees..",
+            text = notification.description,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Text(
             modifier = Modifier.padding(vertical = 4.dp),
-            text = "2 days ago",
+            text = notification.date,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
         )
@@ -84,6 +87,15 @@ fun NotificationItem(
 @Composable
 private fun NotificationItemPreview() {
     ArtiesTheme {
-        NotificationItem()
+        NotificationItem(
+            notification = Notification(
+                id = 1,
+                title = "New order received!",
+                description = "Free shipping on all orders today only! Make your home shine with new furniture, no extra fees..",
+                date = "2 days ago",
+                image = R.drawable.ic_inbox
+            ),
+            onClick = {}
+        )
     }
 }

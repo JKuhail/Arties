@@ -16,6 +16,8 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyProduct
 import co.uk.arties.domain.models.Category
+import co.uk.arties.presentation.customer.screens.category.state.CategoryEvent
+import co.uk.arties.presentation.customer.screens.category.state.CategoryUiState
 import co.uk.arties.presentation.shared.components.ProductItem
 import co.uk.arties.presentation.shared.components.SecondaryAppBar
 import co.uk.arties.ui.theme.ArtiesTheme

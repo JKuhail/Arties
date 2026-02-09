@@ -7,15 +7,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import co.uk.arties.presentation.customer.screens.artist.ArtistProfileScreen
-import co.uk.arties.presentation.customer.screens.category.CategoryScreen
+import co.uk.arties.presentation.customer.screens.category.CategoryRoute
 import co.uk.arties.presentation.customer.screens.main.cart.CartRoute
 import co.uk.arties.presentation.customer.screens.main.feed.FeedRoute
 import co.uk.arties.presentation.customer.screens.main.home.HomeRoute
 import co.uk.arties.presentation.customer.screens.main.wishlist.WishlistRoute
-import co.uk.arties.presentation.customer.screens.notifications.NotificationsScreen
-import co.uk.arties.presentation.customer.screens.product.ProductScreen
-import co.uk.arties.presentation.customer.screens.profile.ProfileScreen
-import co.uk.arties.presentation.customer.screens.search.SearchScreen
+import co.uk.arties.presentation.customer.screens.notifications.NotificationsRoute
+import co.uk.arties.presentation.customer.screens.product.ProductRoute
+import co.uk.arties.presentation.customer.screens.profile.ProfileRoute
+import co.uk.arties.presentation.customer.screens.search.SearchRoute
 
 @Composable
 fun NavGraph(
@@ -47,22 +47,42 @@ fun NavGraph(
                 WishlistRoute(navController = navController)
             }
             composable(NavRoutes.Customer.Profile.route) {
-                ProfileScreen()
+                ProfileRoute(navController = navController)
             }
             composable(NavRoutes.Customer.ProductDetails.route) {
-                ProductScreen()
+                ProductRoute(navController = navController)
             }
             composable(NavRoutes.Customer.Category.route) {
-                CategoryScreen()
+                CategoryRoute(navController = navController)
             }
             composable(NavRoutes.Customer.Notifications.route) {
-                NotificationsScreen()
+                NotificationsRoute(navController = navController)
             }
             composable(NavRoutes.Customer.Search.route) {
-                SearchScreen()
+                SearchRoute(navController = navController)
             }
             composable(NavRoutes.Customer.ArtistProfile.route) {
                 ArtistProfileScreen()
+            }
+            composable(NavRoutes.Customer.EditProfile.route) {
+            }
+            composable(NavRoutes.Customer.Settings.route) {
+            }
+            composable(NavRoutes.Customer.Password.route) {
+            }
+            composable(NavRoutes.Customer.Addresses.route) {
+            }
+            composable(NavRoutes.Customer.Orders.route) {
+            }
+            composable(NavRoutes.Customer.Privacy.route) {
+            }
+            composable(NavRoutes.Customer.Terms.route) {
+            }
+            composable(NavRoutes.Customer.About.route) {
+            }
+            composable(NavRoutes.Customer.Delete.route) {
+            }
+            composable(NavRoutes.Customer.Logout.route) {
             }
         }
     }

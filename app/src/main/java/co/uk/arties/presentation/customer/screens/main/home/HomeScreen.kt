@@ -36,8 +36,11 @@ fun HomeScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         AppBar(
-            uiState = state,
-            onEvent = onEvent
+            showAppTitleAndIcons = true,
+            onSearchClicked = { onEvent(HomeEvent.SearchIconClicked) },
+            onFilterClicked = { onEvent(HomeEvent.FilterIconClicked) },
+            onNotificationIconClicked = { onEvent(HomeEvent.NotificationIconClicked) },
+            onProfileIconClicked = { onEvent(HomeEvent.ProfileIconClicked) }
         )
         LazyColumn(
             modifier = Modifier

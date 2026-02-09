@@ -20,6 +20,9 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun ProductAppBar(
     modifier: Modifier = Modifier,
+    onBackClicked: () -> Unit = {},
+    onLikeClicked: () -> Unit = {},
+    onShareClicked: () -> Unit = {}
 ) {
     Row(
         modifier = modifier
@@ -30,7 +33,7 @@ fun ProductAppBar(
             shape = MaterialTheme.shapes.extraLarge,
             modifier = Modifier
                 .size(36.dp),
-            onClick = {},
+            onClick = { onBackClicked() },
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_arrow_back),
@@ -44,7 +47,7 @@ fun ProductAppBar(
             modifier = Modifier
                 .padding(horizontal = 8.dp)
                 .size(36.dp),
-            onClick = {},
+            onClick = { onLikeClicked() },
         ) {
             Icon(
                 modifier = Modifier.size(20.dp),
@@ -57,7 +60,7 @@ fun ProductAppBar(
             shape = MaterialTheme.shapes.extraLarge,
             modifier = Modifier
                 .size(36.dp),
-            onClick = {},
+            onClick = { onShareClicked() },
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_share),

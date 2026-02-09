@@ -2,10 +2,12 @@ package co.uk.arties.core
 
 import co.uk.arties.R
 import co.uk.arties.domain.models.CartItem
+import co.uk.arties.domain.models.Category
 import co.uk.arties.domain.models.Feed
 import co.uk.arties.domain.models.Home
 import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.domain.models.HomeItem
+import co.uk.arties.domain.models.ProductDetails
 import co.uk.arties.presentation.customer.screens.main.cart.state.CartUiState
 import co.uk.arties.presentation.customer.screens.main.feed.state.FeedUiState
 import co.uk.arties.presentation.customer.screens.main.home.state.HomeUiState
@@ -27,6 +29,40 @@ val dummyProduct = HomeItem(
     artist = "Luna Art Studio",
     price = 19.99,
     image = R.drawable.dummy_product_image,
+    isLiked = false
+)
+
+val dummyProductDetails = ProductDetails(
+    id = 1,
+    title = "Golden Forest",
+    description = "This is the content of this artist update. An image is shown below!\nYou can click on the image to see more details.",
+    price = 149.9,
+    image = listOf(
+        R.drawable.dummy_product_image,
+        R.drawable.dummy_product_image,
+        R.drawable.dummy_product_image
+    ),
+    category = listOf(
+        Category(
+            id = 1,
+            title = "Shirts",
+            description = "This is the content",
+            image = R.drawable.dummy_shirt,
+            products = listOf()
+        )
+    ),
+    sizes = listOf("S", "M", "L", "XL"),
+    selectedSize = "S",
+    dimensions = "",
+    colours = listOf(),
+    selectedColour = "",
+    quantity = 1,
+    relatedProducts = listOf(
+        dummyProduct.copy(id = 1),
+        dummyProduct.copy(id = 2),
+        dummyProduct.copy(id = 3),
+        dummyProduct.copy(id = 4)
+    ),
     isLiked = false
 )
 

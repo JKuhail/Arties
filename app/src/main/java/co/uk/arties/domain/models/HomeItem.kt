@@ -23,7 +23,11 @@ data class ProductDetails(
     val selectedColour: String,
     val quantity: Int,
     val relatedProducts: List<HomeItem>,
-    val isLiked: Boolean
+    val isLiked: Boolean,
+    val shareUrl: String? = null,
+    val artistId: Int? = null,
+    val artistName: String? = null,
+    val artistProfilePhotoURL: String? = null
 )
 
 data class CartItem(

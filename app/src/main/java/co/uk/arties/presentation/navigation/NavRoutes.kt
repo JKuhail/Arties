@@ -6,7 +6,6 @@ sealed class NavRoutes(val route: String) {
     data object Onboard : NavRoutes("onboard")
     data object Login : NavRoutes("login")
     data object Register : NavRoutes("register")
-    data object Profile : Customer("customer_profile")
 
     // Artist routes
     sealed class Artist(route: String) : NavRoutes(route) {
@@ -34,5 +33,15 @@ sealed class NavRoutes(val route: String) {
 
         data object Checkout : Customer("customer_checkout")
         data object OrderTracking : Customer("customer_order_tracking")
+        data object EditProfile : Customer("customer_edit_profile")
+        data object Settings : Customer("customer_settings")
+        data object Password : Customer("customer_password")
+        data object Addresses : Customer("customer_addresses")
+        data object Orders : Customer("customer_orders")
+        data object Privacy : Customer("customer_privacy")
+        data object Terms : Customer("customer_terms")
+        data object About : Customer("customer_about")
+        data object Delete : Customer("customer_delete")
+        data object Logout : Customer("customer_logout")
     }
 }

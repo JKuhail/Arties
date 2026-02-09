@@ -30,9 +30,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
-import co.uk.arties.core.dummyHomeUiState
-import co.uk.arties.presentation.customer.screens.main.home.state.HomeEvent
-import co.uk.arties.presentation.customer.screens.main.home.state.HomeUiState
 import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
@@ -40,9 +37,14 @@ import co.uk.arties.utils.clickable
 @Composable
 fun AppBar(
     modifier: Modifier = Modifier,
-    uiState: HomeUiState? = null,
-    onEvent: (HomeEvent) -> Unit = {},
-    textFieldEnabled: Boolean = false
+    textFieldEnabled: Boolean = false,
+    searchQuery: String = "",
+    onSearchQueryChanged: (String) -> Unit = {},
+    onSearchClicked: () -> Unit = {},
+    onFilterClicked: () -> Unit = {},
+    showAppTitleAndIcons: Boolean = false,
+    onNotificationIconClicked: () -> Unit = {},
+    onProfileIconClicked: () -> Unit = {}
 ) {
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) {
@@ -61,66 +63,48 @@ fun AppBar(
             )
             .padding(vertical = 4.dp, horizontal = 16.dp)
     ) {
-        Box(
-            modifier = modifier
-                .fillMaxWidth(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                modifier = Modifier.align(Alignment.CenterStart),
-                text = stringResource(R.string.home_screen_title),
-                style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.ExtraBold),
-                color = MaterialTheme.colorScheme.primary
-            )
-            Row(
-                modifier = Modifier
-                    .align(Alignment.CenterEnd),
-                verticalAlignment = Alignment.CenterVertically
+        if (showAppTitleAndIcons) {
+            Box(
+                modifier = modifier
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center
             ) {
-                MainIconButton(
-                    onClick = { onEvent(HomeEvent.NotificationIconClicked) },
-                    shape = MaterialTheme.shapes.extraLarge,
+                Text(
+                    modifier = Modifier.align(Alignment.CenterStart),
+                    text = stringResource(R.string.home_screen_title),
+                    style = MaterialTheme.typography.displayMedium.copy(fontWeight = FontWeight.ExtraBold),
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Row(
                     modifier = Modifier
-                        .size(36.dp)
+                        .align(Alignment.CenterEnd),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_notification),
-                        contentDescription = "Notifications",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    /*                    uiState?.homeData?.notificationsCount?.let { notificationsCount ->
-                                        if (notificationsCount > 0) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .offset(x = 4.dp, y = (-4).dp)
-                                                    .size(18.dp)
-                                                    .background(
-                                                        color = MaterialTheme.colorScheme.onBackground,
-                                                        shape = CircleShape
-                                                    ),
-                                                contentAlignment = Alignment.Center
-                                            ) {
-                                                Text(
-                                                    text = notificationsCount.toString(),
-                                                    color = MaterialTheme.colorScheme.background,
-                                                    style = MaterialTheme.typography.labelSmall
-                                                )
-                                            }
-                                        }
-                                    }*/
-                }
-                Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                MainIconButton(
-                    onClick = { onEvent(HomeEvent.ProfileIconClicked) },
-                    shape = MaterialTheme.shapes.extraLarge,
-                    modifier = Modifier
-                        .size(36.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_nav_profile),
-                        contentDescription = "Notifications",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    MainIconButton(
+                        onClick = onNotificationIconClicked,
+                        shape = MaterialTheme.shapes.extraLarge,
+                        modifier = Modifier
+                            .size(36.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_notification),
+                            contentDescription = "Notifications",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+                    MainIconButton(
+                        onClick = onProfileIconClicked,
+                        shape = MaterialTheme.shapes.extraLarge,
+                        modifier = Modifier
+                            .size(36.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_nav_profile),
+                            contentDescription = "Profile",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         }
@@ -134,16 +118,16 @@ fun AppBar(
             Box(
                 modifier = Modifier
                     .clip(MaterialTheme.shapes.small)
-                    .clickable { onEvent(HomeEvent.SearchIconClicked) }
+                    .clickable { onSearchClicked() }
                     .weight(1f)
             ) {
                 TextField(
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester),
-                    value = "",
+                    value = searchQuery,
                     enabled = textFieldEnabled,
-                    onValueChange = { },
+                    onValueChange = onSearchQueryChanged,
                     maxLines = 1,
                     placeholder = {
                         Text(
@@ -169,7 +153,7 @@ fun AppBar(
 
             Spacer(Modifier.padding(horizontal = 4.dp))
             MainIconButton(
-                onClick = { onEvent(HomeEvent.FilterIconClicked) },
+                onClick = onFilterClicked,
                 shape = MaterialTheme.shapes.small,
                 modifier = Modifier.size(56.dp)
 
@@ -189,7 +173,7 @@ fun AppBar(
 private fun AppBarPreview() {
     ArtiesTheme {
         AppBar(
-            uiState = dummyHomeUiState
+            showAppTitleAndIcons = true
         )
     }
 }
