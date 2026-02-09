@@ -17,6 +17,36 @@
     <string name="have_account">Have an account?</string>
     <string name="login_now">Login Now</string>
 
+    <!-- Login -->
+    <string name="login_screen_title">Welcome Back!</string>
+    <string name="login_screen_email">Email</string>
+    <string name="login_screen_email_hint">Enter your email</string>
+    <string name="login_screen_password">Password</string>
+    <string name="login_screen_password_hint">Enter your password</string>
+    <string name="login_screen_forgot_password">Forgot Password?</string>
+    <string name="login_screen_login_button">Login</string>
+    <string name="login_screen_google_login_button">Continue with Google</string>
+    <string name="login_screen_dont_have_an_account">Don\'t have an account? </string>
+    <string name="login_screen_register_now">Register Now</string>
+    <string name="login_screen_login_now">Login Now</string>
+
+    <!-- Register -->
+    <string name="register_screen_title">Create an Account</string>
+    <string name="register_screen_name">Name</string>
+    <string name="register_screen_name_hint">Enter your name</string>
+    <string name="register_screen_email">Email</string>
+    <string name="register_screen_email_hint">Enter your email</string>
+    <string name="register_screen_password">Password</string>
+    <string name="register_screen_password_hint">Enter your password</string>
+    <string name="register_screen_register_button">Register</string>
+    <string name="register_screen_google_login_button">Continue with Google</string>
+    <string name="register_screen_already_have_an_account">Already have an account? </string>
+
+    <!-- Forgot Password -->
+    <string name="forgot_password_screen_title">Forgot Your Password?</string>
+    <string name="forgot_password_screen_subtitle">Enter your email address to receive a link to reset your password.</string>
+    <string name="forgot_password_screen_submit_button">Submit</string>
+
 
     <!-- Customer Screens -->
 

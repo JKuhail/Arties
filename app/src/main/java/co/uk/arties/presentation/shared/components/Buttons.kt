@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -36,8 +37,8 @@ fun MainButton(
     val debouncedClick = rememberDebouncedClick(onClick = onClick)
 
     Button(
-        modifier = modifier,
-        shape = MaterialTheme.shapes.medium,
+        modifier = modifier.height(56.dp),
+        shape = MaterialTheme.shapes.small,
         onClick = debouncedClick,
     ) {
         icon?.let {
@@ -58,19 +59,27 @@ fun MainButton(
 fun SecondaryButton(
     @StringRes text: Int,
     modifier: Modifier = Modifier,
+    @DrawableRes icon: Int? = null,
     onClick: () -> Unit = { },
 ) {
     val debouncedClick = rememberDebouncedClick(onClick = onClick)
 
     OutlinedButton(
-        modifier = modifier,
+        modifier = modifier.height(56.dp),
         border = BorderStroke(
             width = 1.dp,
             color = MaterialTheme.colorScheme.outline
         ),
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.small,
         onClick = debouncedClick
     ) {
+        icon?.let {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null,
+            )
+            Spacer(modifier = Modifier.padding(horizontal = 4.dp))
+        }
         Text(
             style = MaterialTheme.typography.titleSmall,
             text = stringResource(text)
@@ -88,7 +97,7 @@ fun TextButton(
 
     Button(
         modifier = modifier,
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.small,
         onClick = debouncedClick,
         colors = ButtonDefaults.buttonColors().copy(
             containerColor = Color.Transparent

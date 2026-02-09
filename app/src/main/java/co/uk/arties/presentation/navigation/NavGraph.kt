@@ -15,6 +15,9 @@ import co.uk.arties.presentation.customer.screens.main.wishlist.WishlistRoute
 import co.uk.arties.presentation.customer.screens.notifications.NotificationsRoute
 import co.uk.arties.presentation.customer.screens.product.ProductRoute
 import co.uk.arties.presentation.customer.screens.profile.ProfileRoute
+import co.uk.arties.presentation.customer.screens.registration.forgot_password.ForgotPasswordRoute
+import co.uk.arties.presentation.customer.screens.registration.login.LoginRoute
+import co.uk.arties.presentation.customer.screens.registration.register.RegisterRoute
 import co.uk.arties.presentation.customer.screens.search.SearchRoute
 
 @Composable
@@ -28,6 +31,21 @@ fun NavGraph(
         navController = navController,
         startDestination = startDestination
     ) {
+
+        navigation(
+            route = NavRoutes.Onboard.route,
+            startDestination = NavRoutes.Login.route
+        ) {
+            composable(NavRoutes.Login.route) {
+                LoginRoute(navController)
+            }
+            composable(NavRoutes.Register.route) {
+                RegisterRoute(navController)
+            }
+            composable(NavRoutes.ForgotPassword.route) {
+                ForgotPasswordRoute(navController)
+            }
+        }
 
         // Customer Home navigation
         navigation(
@@ -64,26 +82,36 @@ fun NavGraph(
             composable(NavRoutes.Customer.ArtistProfile.route) {
                 ArtistProfileScreen()
             }
-            composable(NavRoutes.Customer.EditProfile.route) {
+/*            composable(NavRoutes.Customer.EditProfile.route) {
+                EditProfileScreen()
             }
             composable(NavRoutes.Customer.Settings.route) {
+                SettingsScreen()
             }
             composable(NavRoutes.Customer.Password.route) {
+                PasswordScreen()
             }
             composable(NavRoutes.Customer.Addresses.route) {
+                AddressesScreen()
             }
             composable(NavRoutes.Customer.Orders.route) {
+                OrdersScreen()
             }
             composable(NavRoutes.Customer.Privacy.route) {
+                PrivacyScreen()
             }
             composable(NavRoutes.Customer.Terms.route) {
+                TermsScreen()
             }
             composable(NavRoutes.Customer.About.route) {
+                AboutScreen()
             }
             composable(NavRoutes.Customer.Delete.route) {
+                DeleteScreen()
             }
             composable(NavRoutes.Customer.Logout.route) {
-            }
+                LogoutScreen()
+            }*/
         }
     }
 }

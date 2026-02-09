@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
@@ -53,9 +54,9 @@ fun MainTextField(
         )
         Spacer(modifier = Modifier.height(5.dp))
         OutlinedTextField(
+            modifier = modifier,
             value = value.take(maxChars), //Enforce max characters
             onValueChange = { if (it.length <= maxChars) onValueChange(it) },
-            modifier = modifier,
             maxLines = 1,
             placeholder = {
                 hint?.let {
@@ -65,6 +66,7 @@ fun MainTextField(
             leadingIcon = {
                 leadingIcon?.let {
                     Icon(
+                        modifier = Modifier.size(24.dp),
                         painter = painterResource(id = leadingIcon),
                         contentDescription = null
                     )

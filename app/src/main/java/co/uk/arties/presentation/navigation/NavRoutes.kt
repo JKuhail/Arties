@@ -6,6 +6,7 @@ sealed class NavRoutes(val route: String) {
     data object Onboard : NavRoutes("onboard")
     data object Login : NavRoutes("login")
     data object Register : NavRoutes("register")
+    data object ForgotPassword : NavRoutes("forgot_password")
 
     // Artist routes
     sealed class Artist(route: String) : NavRoutes(route) {
