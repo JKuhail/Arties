@@ -29,7 +29,8 @@ fun ProductRoute(
                 }
 
                 is ProductEffect.NavigateToCheckout -> {
-                    navController.navigate(NavRoutes.Checkout.route)
+                    //todo: check if the user is logged in before navigating to checkout
+                    navController.navigate(NavRoutes.Login.route)
                 }
 
                 is ProductEffect.NavigateToImage -> {

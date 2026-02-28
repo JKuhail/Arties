@@ -20,6 +20,8 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun ProductBottomActions(
     modifier: Modifier = Modifier,
+    onBuyNowClicked: () -> Unit = {},
+    onAddToCartClicked: () -> Unit = {}
 ) {
     Row(
         modifier = modifier
@@ -35,12 +37,14 @@ fun ProductBottomActions(
     ) {
         MainButton(
             modifier = Modifier.weight(1f),
-            text = R.string.product_buy_now
+            text = R.string.product_buy_now,
+            onClick = onBuyNowClicked
         )
         Spacer(modifier = Modifier.padding(horizontal = 8.dp))
         SecondaryButton(
             modifier = Modifier.weight(1f),
-            text = R.string.product_add_to_cart
+            text = R.string.product_add_to_cart,
+            onClick = onAddToCartClicked
         )
     }
 }

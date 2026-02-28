@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -25,7 +26,11 @@ import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.ui.theme.ArtiesTheme
 
 @Composable
-fun ProductQuantity(modifier: Modifier = Modifier) {
+fun ProductQuantity(
+    modifier: Modifier = Modifier,
+    quantity: Int = 1,
+    onQuantityChanged: (Int) -> Unit = {}
+) {
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -49,18 +54,22 @@ fun ProductQuantity(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             MainIconButton(
-                onClick = { },
+                modifier = Modifier
+                    .size(40.dp),
+                onClick = { onQuantityChanged(quantity - 1) },
                 shape = MaterialTheme.shapes.medium,
                 colors = IconButtonDefaults.iconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primary
                 ),
-                modifier = Modifier
-                    .size(40.dp)
+                enabled = quantity > 1
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_minus),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimary
+                    tint = if(quantity > 1)
+                        MaterialTheme.colorScheme.onPrimary
+                    else
+                        MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -69,20 +78,20 @@ fun ProductQuantity(modifier: Modifier = Modifier) {
                     .heightIn(min = 40.dp)
                     .widthIn(min = 40.dp)
                     .padding(all = 8.dp),
-                text = "1",
+                text = quantity.toString(),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center
             )
 
             MainIconButton(
-                onClick = { },
+                modifier = Modifier
+                    .size(40.dp),
+                onClick = { onQuantityChanged(quantity + 1) },
                 shape = MaterialTheme.shapes.medium,
                 colors = IconButtonDefaults.iconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primary
-                ),
-                modifier = Modifier
-                    .size(40.dp)
+                )
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_plus),

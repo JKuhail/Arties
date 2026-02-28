@@ -7,6 +7,9 @@ import co.uk.arties.presentation.screens.main.home.HomeViewModel
 import co.uk.arties.presentation.screens.main.wishlist.WishlistViewModel
 import co.uk.arties.presentation.screens.product.ProductViewModel
 import co.uk.arties.presentation.screens.profile.ProfileViewModel
+import co.uk.arties.presentation.screens.registration.forgot_password.ForgotPasswordViewModel
+import co.uk.arties.presentation.screens.registration.login.LoginViewModel
+import co.uk.arties.presentation.screens.registration.register.RegisterViewModel
 import co.uk.arties.presentation.screens.search.SearchViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
@@ -20,4 +23,8 @@ val appModule = module {
     viewModelOf(::ProfileViewModel)
     viewModelOf(::SearchViewModel)
     viewModelOf(::CategoryViewModel)
+
+    viewModelOf(::LoginViewModel)
+    viewModelOf(::RegisterViewModel)
+    viewModelOf(::ForgotPasswordViewModel)
 }

@@ -251,7 +251,12 @@ fun ProductScreen(
                         )
                     )
                 )
-                ProductQuantity()
+                ProductQuantity(
+                    quantity = uiState.productData?.quantity ?: 1,
+                    onQuantityChanged = {
+                        onEvent(ProductEvent.OnQuantityChanged(it))
+                    }
+                )
                 Spacer(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -276,7 +281,23 @@ fun ProductScreen(
                 )
             }
         )
-        ProductBottomActions(modifier = Modifier.align(Alignment.BottomCenter))
+        ProductBottomActions(
+            modifier = Modifier.align(Alignment.BottomCenter),
+            onBuyNowClicked = {
+                onEvent(
+                    ProductEvent.OnBuyNowClicked(
+                        uiState.productData?.id ?: 0
+                    )
+                )
+            },
+            onAddToCartClicked = {
+                onEvent(
+                    ProductEvent.OnAddToCartClicked(
+                        uiState.productData?.id ?: 0
+                    )
+                )
+            }
+        )
     }
 }
 

@@ -80,7 +80,15 @@ class ProductViewModel : ViewModel() {
             }
 
             is ProductEvent.OnQuantityChanged -> {
-
+                viewModelScope.launch {
+                    _state.update { currentState ->
+                        currentState.copy(
+                            productData = currentState.productData?.copy(
+                                quantity = event.quantity
+                            )
+                        )
+                    }
+                }
             }
 
             is ProductEvent.OnReviewsClicked -> {
