@@ -8,10 +8,10 @@ import co.uk.arties.domain.models.Home
 import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.domain.models.ProductDetails
-import co.uk.arties.presentation.customer.screens.main.cart.state.CartUiState
-import co.uk.arties.presentation.customer.screens.main.feed.state.FeedUiState
-import co.uk.arties.presentation.customer.screens.main.home.state.HomeUiState
-import co.uk.arties.presentation.customer.screens.main.wishlist.state.WishlistUiState
+import co.uk.arties.presentation.screens.main.cart.state.CartUiState
+import co.uk.arties.presentation.screens.main.feed.state.FeedUiState
+import co.uk.arties.presentation.screens.main.home.state.HomeUiState
+import co.uk.arties.presentation.screens.main.wishlist.state.WishlistUiState
 
 
 val dummyCategory = HomeItem(
@@ -118,11 +118,12 @@ val dummyHome = Home(
     )
 )
 
-val dummyHomeUiState = HomeUiState(
-    isLoading = false,
-    homeData = dummyHome,
-    exception = null
-)
+val dummyHomeUiState =
+    _root_ide_package_.co.uk.arties.presentation.screens.main.home.state.HomeUiState(
+        isLoading = false,
+        homeData = dummyHome,
+        exception = null
+    )
 
 val dummyFeed = Feed(
     id = "asfdsfs84dfd",
@@ -136,11 +137,12 @@ val dummyFeed = Feed(
     artistName = "Jad Kuhail"
 )
 
-val dummyFeedUiState = FeedUiState(
-    isLoading = false,
-    feedData = listOf(dummyFeed, dummyFeed, dummyFeed, dummyFeed, dummyFeed),
-    exception = null
-)
+val dummyFeedUiState =
+    _root_ide_package_.co.uk.arties.presentation.screens.main.feed.state.FeedUiState(
+        isLoading = false,
+        feedData = listOf(dummyFeed, dummyFeed, dummyFeed, dummyFeed, dummyFeed),
+        exception = null
+    )
 
 val dummyCartItem = CartItem(
     id = 87645,
@@ -151,28 +153,30 @@ val dummyCartItem = CartItem(
     quantity = 1
 )
 
-val dummyCartUiState = CartUiState(
-    isLoading = false,
-    cartData = listOf(
-        dummyCartItem.copy(id = 1),
-        dummyCartItem.copy(id = 2),
-        dummyCartItem.copy(id = 3),
-        dummyCartItem.copy(id = 4),
-        dummyCartItem.copy(id = 5),
-        dummyCartItem.copy(id = 6)
-    ),
-    exception = null
-)
+val dummyCartUiState =
+    _root_ide_package_.co.uk.arties.presentation.screens.main.cart.state.CartUiState(
+        isLoading = false,
+        cartData = listOf(
+            dummyCartItem.copy(id = 1),
+            dummyCartItem.copy(id = 2),
+            dummyCartItem.copy(id = 3),
+            dummyCartItem.copy(id = 4),
+            dummyCartItem.copy(id = 5),
+            dummyCartItem.copy(id = 6)
+        ),
+        exception = null
+    )
 
-val dummyWishlistUiState = WishlistUiState(
-    isLoading = false,
-    wishlistData = listOf(
-        dummyProduct.copy(id = 1),
-        dummyProduct.copy(id = 2),
-        dummyProduct.copy(id = 3),
-        dummyProduct.copy(id = 4),
-        dummyProduct.copy(id = 5),
-        dummyProduct.copy(id = 6)
-    ),
-    exception = null
-)
+val dummyWishlistUiState =
+    _root_ide_package_.co.uk.arties.presentation.screens.main.wishlist.state.WishlistUiState(
+        isLoading = false,
+        wishlistData = listOf(
+            dummyProduct.copy(id = 1),
+            dummyProduct.copy(id = 2),
+            dummyProduct.copy(id = 3),
+            dummyProduct.copy(id = 4),
+            dummyProduct.copy(id = 5),
+            dummyProduct.copy(id = 6)
+        ),
+        exception = null
+    )

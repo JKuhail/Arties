@@ -14,7 +14,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import co.uk.arties.presentation.customer.screens.main.home.HomeScreen
+import co.uk.arties.presentation.screens.main.home.HomeScreen
 import co.uk.arties.presentation.navigation.NavGraph
 import co.uk.arties.presentation.navigation.NavRoutes
 import co.uk.arties.presentation.shared.components.BottomBar
@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
                 ) { innerPadding ->
                     NavGraph(
                         modifier = Modifier.padding(innerPadding),
-                        startDestination = NavRoutes.Customer.Main.route,
+                        startDestination = NavRoutes.Main.route,
                         navController = navController
                     )
                 }
@@ -51,11 +51,11 @@ class MainActivity : ComponentActivity() {
     }
 
     val bottomBarRoutes = setOf(
-        NavRoutes.Customer.Home.route,
-        NavRoutes.Customer.Feed.route,
-        NavRoutes.Customer.Cart.route,
-        NavRoutes.Customer.Wishlist.route,
-        NavRoutes.Customer.Search.route
+        NavRoutes.Home.route,
+        NavRoutes.Feed.route,
+        NavRoutes.Cart.route,
+        NavRoutes.Wishlist.route,
+        NavRoutes.Search.route
     )
 }
 

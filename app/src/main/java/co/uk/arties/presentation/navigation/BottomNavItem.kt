@@ -11,21 +11,21 @@ sealed class BottomNavItem(
     @param:DrawableRes val iconFilled: Int,
 ) {
     data object Home : BottomNavItem(
-        NavRoutes.Customer.Home,
+        NavRoutes.Home,
         R.string.home_nav_home,
         R.drawable.ic_nav_home,
         R.drawable.ic_nav_home_filled
     )
 
     object Feed : BottomNavItem(
-        NavRoutes.Customer.Feed,
+        NavRoutes.Feed,
         R.string.home_nav_feed,
         R.drawable.ic_nav_feed,
         R.drawable.ic_nav_feed_filled
     )
 
     object Cart : BottomNavItem(
-        NavRoutes.Customer.Cart,
+        NavRoutes.Cart,
         R.string.home_nav_cart,
         R.drawable.ic_nav_cart,
         R.drawable.ic_nav_cart_filled
@@ -33,7 +33,7 @@ sealed class BottomNavItem(
 
     object Wishlist :
         BottomNavItem(
-            NavRoutes.Customer.Wishlist,
+            NavRoutes.Wishlist,
             R.string.home_nav_wishlist,
             R.drawable.ic_nav_wishlist,
             R.drawable.ic_nav_wishlist_filled
