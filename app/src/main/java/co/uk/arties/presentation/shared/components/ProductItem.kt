@@ -1,6 +1,5 @@
 package co.uk.arties.presentation.shared.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,6 +28,7 @@ import co.uk.arties.core.dummyProduct
 import co.uk.arties.utils.clickable
 import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.ui.theme.ArtiesTheme
+import coil3.compose.AsyncImage
 
 @Composable
 fun ProductItem(
@@ -48,8 +48,8 @@ fun ProductItem(
             .clip(shape = MaterialTheme.shapes.large)
             .clickable { onProductClicked(product.id) }
     ) {
-        Image(
-            painter = painterResource(id = product.image),
+        AsyncImage(
+            model = product.image,
             contentDescription = null,
             modifier = Modifier
                 .fillMaxWidth()
@@ -66,7 +66,7 @@ fun ProductItem(
         )
         Text(
             modifier = Modifier.padding(horizontal = 8.dp),
-            text = product.artist,
+            text = product.artist ?: "",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             overflow = TextOverflow.Ellipsis,

@@ -1,9 +1,10 @@
 package co.uk.arties.presentation.screens.main.home.state
 
 import co.uk.arties.domain.models.Home
+import co.uk.arties.domain.util.NetworkError
 
 data class HomeUiState(
     val isLoading: Boolean = false,
     val homeData: Home? = null,
-    val exception: Exception? = null
+    val error: NetworkError? = null
 )

@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.core.dummyArtistsHomeCategory
 import co.uk.arties.core.dummyHomeCategories
 import co.uk.arties.core.dummyHomeUiState
+import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.presentation.screens.main.home.components.AppBar
 import co.uk.arties.presentation.screens.main.home.components.ArtistItem
 import co.uk.arties.presentation.screens.main.home.components.CategoryItem
@@ -49,14 +50,26 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
-                HomeHorizontalList(homeCategory = dummyArtistsHomeCategory) {
+                HomeHorizontalList(
+                    homeCategory = HomeCategory(
+                        title = "Featured Artists",
+                        id = 0,
+                        homeItems = state?.homeData?.featuredArtists ?: emptyList()
+                    )
+                ) {
                     ArtistItem(artist = it) { id ->
                         onEvent(HomeEvent.ArtistClicked(id))
                     }
                 }
             }
             item {
-                HomeHorizontalList(homeCategory = dummyHomeCategories) {
+                HomeHorizontalList(
+                    homeCategory = HomeCategory(
+                        title = "Featured Categories",
+                        id = 0,
+                        homeItems = state?.homeData?.featuredCategories ?: emptyList()
+                    )
+                ) {
                     CategoryItem(category = it) { id ->
                         onEvent(HomeEvent.CategoryClicked(id))
                     }

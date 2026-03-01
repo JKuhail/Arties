@@ -23,12 +23,13 @@ import co.uk.arties.R
 import co.uk.arties.presentation.shared.components.PagerIndicator
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
+import coil3.compose.AsyncImage
 
 @Composable
 fun ProductImagesSlider(
     modifier: Modifier = Modifier,
-    images: List<Int> = emptyList(), //todo: change to String when backend is ready
-    onImageClicked: (Int) -> Unit = {}
+    images: List<String> = emptyList(),
+    onImageClicked: (String) -> Unit = {}
 ) {
     val pagerState = rememberPagerState(initialPage = 0) {
         images.size
@@ -45,11 +46,11 @@ fun ProductImagesSlider(
             .clip(shape = MaterialTheme.shapes.large)
     ) {
         HorizontalPager(state = pagerState) { index ->
-            Image(
+            AsyncImage(
                 modifier = Modifier
                     .fillMaxSize()
                     .clickable { onImageClicked(images[index]) },
-                painter = painterResource(id = images[index]),
+                model = images[index],
                 contentDescription = null,
                 contentScale = ContentScale.Crop
             )
@@ -71,9 +72,9 @@ private fun ProductImagesSliderPreview() {
     ArtiesTheme {
         ProductImagesSlider(
             images = mutableListOf(
-                R.drawable.dummy_product_image,
-                R.drawable.dummy_product_image,
-                R.drawable.dummy_product_image
+                "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400&h=600&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400&h=600&auto=format&fit=crop",
+                "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400&h=600&auto=format&fit=crop"
             )
         )
     }

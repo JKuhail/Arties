@@ -36,6 +36,7 @@ import co.uk.arties.presentation.screens.main.cart.state.CartEvent
 import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
+import coil3.compose.AsyncImage
 
 @Composable
 fun CartItem(
@@ -56,12 +57,12 @@ fun CartItem(
                 onEvent(CartEvent.OnProductClicked(cartItem.id))
             },
     ) {
-        Image(
+        AsyncImage(
             modifier = Modifier
                 .fillMaxHeight()
                 .aspectRatio(1f)
                 .clip(MaterialTheme.shapes.large),
-            painter = painterResource(cartItem.image.first()),
+            model = cartItem.image.first(),
             contentDescription = null,
             contentScale = ContentScale.Crop
         )

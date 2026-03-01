@@ -1,20 +1,13 @@
 package co.uk.arties.domain.models
 
-data class HomeItem(
-    val id: Int,
-    val title: String,
-    val artist: String,
-    val price: Double,
-    val image: Int,
-    var isLiked: Boolean
-)
+
 
 data class ProductDetails(
     val id: Int,
     val title: String,
     val description: String,
     val price: Double,
-    val image: List<Int>,
+    val image: List<String>,
     val category: List<Category>,
     val sizes: List<String>,
     val selectedSize: String,
@@ -35,6 +28,6 @@ data class CartItem(
     val title: String,
     val description: String,
     val price: Double,
-    val image: List<Int>,
+    val image: List<String>,
     val quantity: Int,
 )

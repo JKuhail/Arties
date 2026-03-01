@@ -33,6 +33,7 @@ import co.uk.arties.domain.models.Feed
 import co.uk.arties.presentation.screens.main.feed.state.FeedEvent
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
+import coil3.compose.AsyncImage
 
 //todo: Make the images dynamic
 
@@ -105,12 +106,12 @@ fun FeedItem(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        Image(
+        AsyncImage(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(150.dp, 350.dp)
                 .clip(MaterialTheme.shapes.large),
-            painter = painterResource(id = R.drawable.dummy_product_image),
+            model = feed?.mediaURLs?.first(),
             contentDescription = null,
             contentScale = ContentScale.Crop
         )

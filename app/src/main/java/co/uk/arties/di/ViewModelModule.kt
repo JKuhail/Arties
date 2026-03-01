@@ -14,7 +14,7 @@ import co.uk.arties.presentation.screens.search.SearchViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
-val appModule = module {
+val viewModelModule = module {
     viewModelOf(::HomeViewModel)
     viewModelOf(::WishlistViewModel)
     viewModelOf(::CartViewModel)

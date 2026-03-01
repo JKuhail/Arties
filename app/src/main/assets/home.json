@@ -1,0 +1,217 @@
+{
+  "notificationsCount": 12,
+  "featuredArtists": [
+    {
+      "id": 1,
+      "title": "Alice Wonderland",
+      "imageUrl": "https://img.freepik.com/free-photo/portrait-happy-curly-haired-young-woman-smiles-positively-wears-casual-green-knitted-sweater-has-upbeat-mood-expresses-positive-emotions-poses-against-pink-background-hears-pleasant-news_273609-57232.jpg?semt=ais_hybrid&w=740&q=80",
+      "artist": "",
+      "price": 0,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "title": "Bob Builder",
+      "imageUrl": "https://img.freepik.com/free-photo/portrait-white-man-isolated_53876-40306.jpg?semt=ais_rp_progressive&w=740&q=80",
+      "artist": "",
+      "price": 0,
+      "isLiked": false
+    },
+    {
+      "id": 3,
+      "title": "Charlie Color",
+      "imageUrl": "https://media.istockphoto.com/id/998851014/photo/theres-a-reason-they-call-him-handsome.jpg?s=170667a&w=0&k=20&c=kwpdi13JjNaGwSNBQR7ZiujVfZgpbVryT3DeIFwFZJA=",
+      "artist": "",
+      "price": 0,
+      "isLiked": false
+    },
+    {
+      "id": 4,
+      "title": "Diana Design",
+      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&h=200&auto=format&fit=crop",
+      "artist": "",
+      "price": 0,
+      "isLiked": false
+    }
+  ],
+  "featuredCategories": [
+    {
+      "id": 1,
+      "title": "T-Shirts",
+      "imageUrl": "https://printify.com/pfh/assets/products-display/t-shirt.webp",
+      "artist": "",
+      "price": 0,
+      "isLiked": false
+    },
+    {
+      "id": 2,
+      "title": "Sweatshirt",
+      "imageUrl": "https://printify.com/pfh/assets/products-display/sweatshirt.webp",
+      "artist": "",
+      "price": 0,
+      "isLiked": false
+    },
+    {
+      "id": 3,
+      "title": "Mugs",
+      "imageUrl": "https://printify.com/pfh/assets/products-display/mug.webp",
+      "artist": "",
+      "price": 0,
+      "isLiked": false
+    },
+    {
+      "id": 4,
+      "title": "Hoodie",
+      "imageUrl": "https://printify.com/pfh/assets/products-display/hoodie.webp",
+      "artist": "",
+      "price": 0,
+      "isLiked": false
+    }
+  ],
+  "homeCategories": [
+    {
+      "id": 1,
+      "title": "Trending T-Shirts",
+      "homeItems": [
+        {
+          "id": 101,
+          "title": "Minimalist Mountain Tee",
+          "artist": "Peak Design",
+          "price": 24.99,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/688c5bdf657f43c3f301e3e2.jpg",
+          "isLiked": false
+        },
+        {
+          "id": 102,
+          "title": "Cyberpunk Neon Shirt",
+          "artist": "Future Wear",
+          "price": 29.99,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/69208238775f56d4b50b76a2.jpg",
+          "isLiked": true
+        },
+        {
+          "id": 103,
+          "title": "Vintage Sunset Tee",
+          "artist": "Retro Vibes",
+          "price": 22.00,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66d8667378e1290df10b1394.jpg",
+          "isLiked": false
+        },
+        {
+          "id": 104,
+          "title": "Abstract Geometric Tee",
+          "artist": "Shape Art",
+          "price": 26.50,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66daa7e2558820a87d0f1ba3.jpg",
+          "isLiked": false
+        },
+        {
+          "id": 105,
+          "title": "Floral Bloom Tee",
+          "artist": "Bloom Studio",
+          "price": 28.00,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/69207f22b006ef8e6006adb2.jpg",
+          "isLiked": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Bags",
+      "homeItems": [
+        {
+          "id": 201,
+          "title": "Eco-Friendly Canvas Bag",
+          "artist": "Green Earth",
+          "price": 15.50,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66cdad824535d849640e155c.jpg",
+          "isLiked": false
+        },
+        {
+          "id": 202,
+          "title": "Abstract Waves Tote",
+          "artist": "Oceanic Art",
+          "price": 18.00,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66c5cfebf12ed2570108db03.jpg",
+          "isLiked": true
+        },
+        {
+          "id": 203,
+          "title": "Botanical Sketch Bag",
+          "artist": "Flora Lines",
+          "price": 16.99,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66d834b92c7a67baf9079233.jpg",
+          "isLiked": false
+        },
+        {
+          "id": 204,
+          "title": "Minimalist Line Art Tote",
+          "artist": "Ink & Soul",
+          "price": 17.50,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66dadd2722d3c1a7040f2432.jpg",
+          "isLiked": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Premium Hoodies",
+      "homeItems": [
+        {
+          "id": 401,
+          "title": "Midnight Forest Hoodie",
+          "artist": "Wilderness Co",
+          "price": 49.99,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66c444cd10f1b2bc02081b82.jpg",
+          "isLiked": false
+        },
+        {
+          "id": 402,
+          "title": "Cosmic Voyage Hoodie",
+          "artist": "Stellar Designs",
+          "price": 54.50,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66cdb55b3a9a0678fe06ec03.jpg",
+          "isLiked": true
+        },
+        {
+          "id": 403,
+          "title": "Essential Pastel Hoodie",
+          "artist": "Soft Hue",
+          "price": 45.00,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66d85950ae63b6bb8d012b82.jpg",
+          "isLiked": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Wall Art & Posters",
+      "homeItems": [
+        {
+          "id": 501,
+          "title": "Serene Landscape Print",
+          "artist": "Vista Prints",
+          "price": 35.00,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66d0840888f5367a97080a22.jpg",
+          "isLiked": true
+        },
+        {
+          "id": 502,
+          "title": "Abstract Energy Poster",
+          "artist": "Modern Muse",
+          "price": 29.99,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66d868f50709c7f0450662d6.jpg",
+          "isLiked": false
+        },
+        {
+          "id": 503,
+          "title": "Vintage City Map",
+          "artist": "Urban Carto",
+          "price": 32.50,
+          "imageUrl": "https://printify.com/cdn-cgi/image/width=320,quality=90,format=avif/https://images.printify.com/api/catalog/66c44161f0147a606a0fc683.jpg",
+          "isLiked": false
+        }
+      ]
+    }
+  ]
+}

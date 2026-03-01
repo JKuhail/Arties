@@ -8,16 +8,12 @@ import co.uk.arties.domain.models.Home
 import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.domain.models.ProductDetails
-import co.uk.arties.presentation.screens.main.cart.state.CartUiState
-import co.uk.arties.presentation.screens.main.feed.state.FeedUiState
-import co.uk.arties.presentation.screens.main.home.state.HomeUiState
-import co.uk.arties.presentation.screens.main.wishlist.state.WishlistUiState
 
 
 val dummyCategory = HomeItem(
     id = 1,
     title = "Shirts",
-    image = R.drawable.dummy_shirt,
+    image = "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400&h=600&auto=format&fit=crop",
     artist = "Luna Art Studio",
     price = 19.99,
     isLiked = false
@@ -28,7 +24,7 @@ val dummyProduct = HomeItem(
     title = "Golden Forest",
     artist = "Luna Art Studio",
     price = 19.99,
-    image = R.drawable.dummy_product_image,
+    image = "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400&h=600&auto=format&fit=crop",
     isLiked = false
 )
 
@@ -38,9 +34,9 @@ val dummyProductDetails = ProductDetails(
     description = "This is the content of this artist update. An image is shown below!\nYou can click on the image to see more details.",
     price = 149.9,
     image = listOf(
-        R.drawable.dummy_product_image,
-        R.drawable.dummy_product_image,
-        R.drawable.dummy_product_image
+        "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400&h=600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400&h=600&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400&h=600&auto=format&fit=crop"
     ),
     category = listOf(
         Category(
@@ -71,7 +67,7 @@ val dummyArtist = HomeItem(
     title = "Van Gogh",
     artist = "Luna Art Studio",
     price = 19.99,
-    image = R.drawable.dummy_artist_pic,
+    image = "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400&h=600&auto=format&fit=crop",
     isLiked = false
 )
 
@@ -111,6 +107,8 @@ val dummyHomeCategories = HomeCategory(
 
 val dummyHome = Home(
     notificationsCount = 5,
+    featuredArtists = emptyList(),
+    featuredCategories = emptyList(),
     homeCategories = listOf(
         dummyHomeCategory.copy(id = 1),
         dummyHomeCategory.copy(id = 2),
@@ -122,7 +120,7 @@ val dummyHomeUiState =
     _root_ide_package_.co.uk.arties.presentation.screens.main.home.state.HomeUiState(
         isLoading = false,
         homeData = dummyHome,
-        exception = null
+        error = null
     )
 
 val dummyFeed = Feed(
@@ -149,7 +147,7 @@ val dummyCartItem = CartItem(
     title = "Elegant Chair",
     description = "Elegant Chair with modern design",
     price = 49.99,
-    image = listOf(R.drawable.dummy_product_image),
+    image = listOf("https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=400&h=600&auto=format&fit=crop"),
     quantity = 1
 )
 

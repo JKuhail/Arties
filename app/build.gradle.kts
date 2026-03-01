@@ -62,6 +62,8 @@ dependencies {
     implementation(libs.bundles.koin)
 
     implementation(libs.bundles.ktor)
+    implementation(libs.bundles.coil)
+    implementation(libs.mockwebserver)
 
 
     testImplementation(libs.junit)

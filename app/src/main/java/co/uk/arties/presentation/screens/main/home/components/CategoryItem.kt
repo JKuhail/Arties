@@ -1,6 +1,5 @@
 package co.uk.arties.presentation.screens.main.home.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -15,7 +14,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -23,6 +21,7 @@ import co.uk.arties.core.dummyCategory
 import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
+import coil3.compose.AsyncImage
 
 @Composable
 fun CategoryItem(
@@ -40,9 +39,9 @@ fun CategoryItem(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Start
     ) {
-        Image(
+        AsyncImage(
             modifier = Modifier.size(50.dp),
-            painter = painterResource(id = category.image),
+            model = category.image,
             contentDescription = null,
             contentScale = ContentScale.Crop,
         )

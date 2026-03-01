@@ -1,6 +1,5 @@
 package co.uk.arties.presentation.screens.main.home.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,7 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -23,6 +22,7 @@ import co.uk.arties.core.dummyArtist
 import co.uk.arties.domain.models.HomeItem
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
+import coil3.compose.AsyncImage
 
 @Composable
 fun ArtistItem(
@@ -38,11 +38,11 @@ fun ArtistItem(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Image(
+        AsyncImage(
             modifier = Modifier
                 .size(90.dp)
                 .clip(RoundedCornerShape(100.dp)),
-            painter = painterResource(id = artist.image),
+            model = artist.image,
             contentDescription = null,
             contentScale = ContentScale.Crop
         )
@@ -52,6 +52,7 @@ fun ArtistItem(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 2,
+            textAlign = TextAlign.Center,
             overflow = TextOverflow.Ellipsis
         )
     }

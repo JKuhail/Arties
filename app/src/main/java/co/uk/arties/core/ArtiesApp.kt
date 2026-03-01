@@ -1,7 +1,9 @@
 package co.uk.arties.core
 
 import android.app.Application
-import co.uk.arties.di.appModule
+import co.uk.arties.di.networkModule
+import co.uk.arties.di.repositoryModule
+import co.uk.arties.di.viewModelModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -13,7 +15,11 @@ class ArtiesApp : Application() {
         startKoin {
             androidContext(androidContext = this@ArtiesApp)
             androidLogger()
-            modules(appModule)
+            modules(
+                viewModelModule,
+                networkModule,
+                repositoryModule
+            )
         }
     }
 }
