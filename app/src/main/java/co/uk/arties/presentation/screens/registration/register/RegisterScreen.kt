@@ -20,7 +20,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
-import co.uk.arties.presentation.screens.registration.register.state.RegisterEvent
 import co.uk.arties.presentation.screens.registration.register.state.RegisterUiState
 import co.uk.arties.presentation.shared.components.MainButton
 import co.uk.arties.presentation.shared.components.MainTextField
@@ -32,7 +31,12 @@ import co.uk.arties.utils.clickable
 fun RegisterScreen(
     modifier: Modifier = Modifier,
     uiState: RegisterUiState,
-    onEvent: (RegisterEvent) -> Unit
+    onNameChanged: (String) -> Unit = {},
+    onEmailChanged: (String) -> Unit = {},
+    onPasswordChanged: (String) -> Unit = {},
+    onRegisterClicked: () -> Unit = {},
+    onGoogleLoginClicked: () -> Unit = {},
+    onLoginClicked: () -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -58,7 +62,7 @@ fun RegisterScreen(
             title = R.string.register_screen_name,
             value = uiState.name,
             leadingIcon = R.drawable.ic_nav_profile,
-            onValueChange = { onEvent(RegisterEvent.NameChanged(it)) },
+            onValueChange = onNameChanged,
             hint = R.string.register_screen_name_hint
         )
         Spacer(modifier = Modifier.height(16.dp))
@@ -68,7 +72,7 @@ fun RegisterScreen(
             value = uiState.email,
             leadingIcon = R.drawable.ic_mail,
             keyboardType = KeyboardType.Email,
-            onValueChange = { onEvent(RegisterEvent.EmailChanged(it)) },
+            onValueChange = onEmailChanged,
             hint = R.string.register_screen_email_hint
         )
         Spacer(modifier = Modifier.height(16.dp))
@@ -77,7 +81,7 @@ fun RegisterScreen(
             value = uiState.password,
             title = R.string.register_screen_password,
             leadingIcon = R.drawable.ic_profile_password,
-            onValueChange = { onEvent(RegisterEvent.PasswordChanged(it)) },
+            onValueChange = onPasswordChanged,
             hint = R.string.register_screen_password_hint,
             isPassword = true
         )
@@ -85,14 +89,14 @@ fun RegisterScreen(
         MainButton(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.register_screen_register_button,
-            onClick = { onEvent(RegisterEvent.RegisterClicked) }
+            onClick = onRegisterClicked
         )
         Spacer(modifier = Modifier.height(8.dp))
         SecondaryButton(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.register_screen_google_login_button,
             icon = R.drawable.ic_google_logo,
-            onClick = { onEvent(RegisterEvent.GoogleLoginClicked) },
+            onClick = onGoogleLoginClicked
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row {
@@ -103,7 +107,7 @@ fun RegisterScreen(
             )
             Spacer(modifier = Modifier.padding(horizontal = 2.dp))
             Text(
-                modifier = Modifier.clickable { onEvent(RegisterEvent.AlreadyHaveAnAccountClicked) },
+                modifier = Modifier.clickable(onClick = onLoginClicked),
                 text = stringResource(R.string.login_screen_login_now),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary
@@ -117,8 +121,7 @@ fun RegisterScreen(
 private fun RegisterScreenPreview() {
     ArtiesTheme {
         RegisterScreen(
-            uiState = RegisterUiState(),
-            onEvent = {}
+            uiState = RegisterUiState()
         )
     }
 }

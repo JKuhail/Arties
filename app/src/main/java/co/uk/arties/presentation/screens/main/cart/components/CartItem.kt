@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyCartItem
 import co.uk.arties.domain.models.CartItem
-import co.uk.arties.presentation.screens.main.cart.state.CartEvent
 import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
@@ -42,7 +41,9 @@ import coil3.compose.AsyncImage
 fun CartItem(
     modifier: Modifier = Modifier,
     cartItem: CartItem,
-    onEvent: (CartEvent) -> Unit = {}
+    onProductClicked: (Int) -> Unit = {},
+    onQuantityIncreased: (Int) -> Unit = {},
+    onQuantityDecreased: (Int) -> Unit = {}
 ) {
     Row(
         modifier = modifier
@@ -54,7 +55,7 @@ fun CartItem(
             )
             .clip(shape = MaterialTheme.shapes.large)
             .clickable {
-                onEvent(CartEvent.OnProductClicked(cartItem.id))
+                onProductClicked(cartItem.id)
             },
     ) {
         AsyncImage(
@@ -134,16 +135,13 @@ fun CartItem(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     MainIconButton(
-                        onClick = {
-                            onEvent(CartEvent.OnQuantityDecreased(cartItem.id))
-                        },
+                        onClick = { onQuantityDecreased(cartItem.id) },
                         enabled = cartItem.quantity > 1,
                         shape = MaterialTheme.shapes.large,
                         colors = IconButtonDefaults.iconButtonColors(
                             containerColor = Color.Unspecified
                         ),
-                        modifier = Modifier
-                            .size(36.dp)
+                        modifier = Modifier.size(36.dp)
                     ) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_minus),
@@ -167,15 +165,12 @@ fun CartItem(
                     )
 
                     MainIconButton(
-                        onClick = {
-                            onEvent(CartEvent.OnQuantityIncreased(cartItem.id))
-                        },
+                        onClick = { onQuantityIncreased(cartItem.id) },
                         shape = MaterialTheme.shapes.large,
                         colors = IconButtonDefaults.iconButtonColors(
                             containerColor = Color.Unspecified
                         ),
-                        modifier = Modifier
-                            .size(36.dp)
+                        modifier = Modifier.size(36.dp)
                     ) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_plus),

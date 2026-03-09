@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyFeedUiState
 import co.uk.arties.presentation.screens.main.feed.components.FeedItem
-import co.uk.arties.presentation.screens.main.feed.state.FeedEvent
 import co.uk.arties.presentation.screens.main.feed.state.FeedUiState
 import co.uk.arties.presentation.shared.components.SecondaryAppBar
 import co.uk.arties.ui.theme.ArtiesTheme
@@ -24,8 +23,10 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun FeedScreen(
     modifier: Modifier = Modifier,
-    state: FeedUiState? = dummyFeedUiState,
-    onEvent: (FeedEvent) -> Unit = {}
+    state: FeedUiState,
+    onArtistClicked: (String) -> Unit = {},
+    onItemClicked: (String) -> Unit = {},
+    onLikeClicked: (String) -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -43,10 +44,12 @@ fun FeedScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            items(state?.feedData ?: emptyList()) {
+            items(state.feedData ?: emptyList()) { feed ->
                 FeedItem(
-                    feed = it,
-                    onEvent = onEvent
+                    feed = feed,
+                    onArtistClicked = onArtistClicked,
+                    onItemClicked = onItemClicked,
+                    onLikeClicked = onLikeClicked
                 )
             }
         }
@@ -57,6 +60,8 @@ fun FeedScreen(
 @Composable
 private fun FeedScreenPreview() {
     ArtiesTheme {
-        FeedScreen()
+        FeedScreen(
+            state = dummyFeedUiState
+        )
     }
 }

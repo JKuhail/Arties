@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import co.uk.arties.presentation.screens.main.home.components.AppBar
-import co.uk.arties.presentation.screens.search.state.SearchEvent
 import co.uk.arties.presentation.screens.search.state.SearchUiState
 import co.uk.arties.presentation.shared.components.ProductItem
 import co.uk.arties.ui.theme.ArtiesTheme
@@ -18,8 +17,9 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun SearchScreen(
     modifier: Modifier = Modifier,
-    uiState: SearchUiState? = null,
-    onEvent: (SearchEvent) -> Unit = {}
+    uiState: SearchUiState,
+    onSearchQueryChanged: (String) -> Unit = {},
+    onProductClicked: (Int) -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -28,16 +28,17 @@ fun SearchScreen(
     ) {
         AppBar(
             textFieldEnabled = true,
-            searchQuery = uiState?.searchQuery ?: "",
-            onSearchQueryChanged = { onEvent(SearchEvent.OnSearchQueryChanged(it)) }
+            searchQuery = uiState.searchQuery,
+            onSearchQueryChanged = onSearchQueryChanged
         )
         LazyColumn(
             modifier = Modifier.fillMaxSize()
         ) {
-            items(uiState?.searchResults ?: emptyList()) { product ->
-                ProductItem(product = product) {
-                    onEvent(SearchEvent.OnProductClicked(product.id))
-                }
+            items(uiState.searchResults) { product ->
+                ProductItem(
+                    product = product,
+                    onProductClicked = onProductClicked
+                )
             }
         }
     }
@@ -46,10 +47,9 @@ fun SearchScreen(
 @PreviewLightDark
 @Composable
 private fun SearchScreenPreview() {
-    ArtiesTheme() {
+    ArtiesTheme {
         SearchScreen(
-            uiState = SearchUiState(),
-            onEvent = {}
+            uiState = SearchUiState()
         )
     }
 }

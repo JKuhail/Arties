@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyCartUiState
 import co.uk.arties.presentation.screens.main.cart.components.CartItem
-import co.uk.arties.presentation.screens.main.cart.state.CartEvent
 import co.uk.arties.presentation.screens.main.cart.state.CartUiState
 import co.uk.arties.presentation.shared.components.MainButton
 import co.uk.arties.presentation.shared.components.SecondaryAppBar
@@ -32,14 +31,16 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun CartScreen(
     modifier: Modifier = Modifier,
-    cartUiState: CartUiState? = dummyCartUiState,
-    onEvent: (CartEvent) -> Unit = {}
+    cartUiState: CartUiState,
+    onProductClicked: (Int) -> Unit = {},
+    onQuantityIncreased: (Int) -> Unit = {},
+    onQuantityDecreased: (Int) -> Unit = {},
+    onCheckoutClicked: () -> Unit = {}
 ) {
-
-    val totalPrice = rememberSaveable(cartUiState?.cartData) {
+    val totalPrice = rememberSaveable(cartUiState.cartData) {
         String.format(
             "%.2f",
-            cartUiState?.cartData?.sumOf { it.price * it.quantity } ?: 0.0
+            cartUiState.cartData?.sumOf { it.price * it.quantity } ?: 0.0
         )
     }
 
@@ -61,12 +62,14 @@ fun CartScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(
-                items = cartUiState?.cartData ?: emptyList(),
+                items = cartUiState.cartData ?: emptyList(),
                 key = { it.id }
-            ) {
+            ) { item ->
                 CartItem(
-                    cartItem = it,
-                    onEvent = onEvent
+                    cartItem = item,
+                    onProductClicked = onProductClicked,
+                    onQuantityIncreased = onQuantityIncreased,
+                    onQuantityDecreased = onQuantityDecreased
                 )
             }
         }
@@ -99,10 +102,9 @@ fun CartScreen(
 
             MainButton(
                 text = R.string.cart_screen_checkout,
-                icon = R.drawable.ic_cart
-            ) {
-                onEvent(CartEvent.OnCheckoutClicked)
-            }
+                icon = R.drawable.ic_cart,
+                onClick = onCheckoutClicked
+            )
         }
     }
 }
@@ -111,6 +113,8 @@ fun CartScreen(
 @Composable
 private fun CartScreenPreview() {
     ArtiesTheme {
-        CartScreen()
+        CartScreen(
+            cartUiState = dummyCartUiState
+        )
     }
 }

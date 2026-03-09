@@ -21,7 +21,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
-import co.uk.arties.presentation.screens.registration.login.state.LoginEvent
 import co.uk.arties.presentation.screens.registration.login.state.LoginUiState
 import co.uk.arties.presentation.shared.components.MainButton
 import co.uk.arties.presentation.shared.components.MainTextField
@@ -33,7 +32,12 @@ import co.uk.arties.utils.clickable
 fun LoginScreen(
     modifier: Modifier = Modifier,
     uiState: LoginUiState,
-    onEvent: (LoginEvent) -> Unit
+    onEmailChanged: (String) -> Unit = {},
+    onPasswordChanged: (String) -> Unit = {},
+    onLoginClicked: () -> Unit = {},
+    onGoogleLoginClicked: () -> Unit = {},
+    onForgotPasswordClicked: () -> Unit = {},
+    onRegisterClicked: () -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -60,7 +64,7 @@ fun LoginScreen(
             value = uiState.email,
             keyboardType = KeyboardType.Email,
             leadingIcon = R.drawable.ic_mail,
-            onValueChange = { onEvent(LoginEvent.EmailChanged(it)) },
+            onValueChange = onEmailChanged,
             hint = R.string.login_screen_email_hint
         )
         Spacer(modifier = Modifier.height(16.dp))
@@ -69,7 +73,7 @@ fun LoginScreen(
             value = uiState.password,
             title = R.string.login_screen_password,
             leadingIcon = R.drawable.ic_profile_password,
-            onValueChange = { onEvent(LoginEvent.PasswordChanged(it)) },
+            onValueChange = onPasswordChanged,
             hint = R.string.login_screen_password_hint,
             isPassword = true
         )
@@ -77,7 +81,7 @@ fun LoginScreen(
         Text(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { onEvent(LoginEvent.ForgotPasswordClicked) },
+                .clickable(onClick = onForgotPasswordClicked),
             text = stringResource(R.string.login_screen_forgot_password),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.primary,
@@ -87,14 +91,14 @@ fun LoginScreen(
         MainButton(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.login_screen_login_button,
-            onClick = { onEvent(LoginEvent.LoginClicked) }
+            onClick = onLoginClicked
         )
         Spacer(modifier = Modifier.height(8.dp))
         SecondaryButton(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.login_screen_google_login_button,
             icon = R.drawable.ic_google_logo,
-            onClick = { onEvent(LoginEvent.GoogleLoginClicked) },
+            onClick = onGoogleLoginClicked
         )
         Spacer(modifier = Modifier.height(8.dp))
         Row {
@@ -105,7 +109,7 @@ fun LoginScreen(
             )
             Spacer(modifier = Modifier.padding(horizontal = 2.dp))
             Text(
-                modifier = Modifier.clickable { onEvent(LoginEvent.DontHaveAnAccountClicked) },
+                modifier = Modifier.clickable(onClick = onRegisterClicked),
                 text = stringResource(R.string.login_screen_register_now),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary
@@ -119,8 +123,7 @@ fun LoginScreen(
 private fun LoginScreenPreview() {
     ArtiesTheme {
         LoginScreen(
-            uiState = LoginUiState(),
-            onEvent = {}
+            uiState = LoginUiState()
         )
     }
 }

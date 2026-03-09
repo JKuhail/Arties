@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyProduct
 import co.uk.arties.domain.models.Category
-import co.uk.arties.presentation.screens.category.state.CategoryEvent
 import co.uk.arties.presentation.screens.category.state.CategoryUiState
 import co.uk.arties.presentation.shared.components.ProductItem
 import co.uk.arties.presentation.shared.components.SecondaryAppBar
@@ -25,17 +24,19 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun CategoryScreen(
     modifier: Modifier = Modifier,
-    uiState: CategoryUiState? = null,
-    onEvent: (CategoryEvent) -> Unit = {}
+    uiState: CategoryUiState,
+    onBackPressed: () -> Unit = {},
+    onItemClicked: (Int) -> Unit = {}
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        SecondaryAppBar(title = uiState?.category?.title ?: "") {
-            onEvent(CategoryEvent.OnBackPressed)
-        }
+        SecondaryAppBar(
+            title = uiState.category?.title ?: "",
+            onBackClick = onBackPressed
+        )
 
         LazyVerticalGrid(
             modifier = Modifier
@@ -49,13 +50,13 @@ fun CategoryScreen(
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(
-                items = uiState?.category?.products ?: emptyList(),
+                items = uiState.category?.products ?: emptyList(),
             ) { product ->
-                ProductItem(product = product) {
-                    onEvent(CategoryEvent.OnItemClicked(product.id))
-                }
+                ProductItem(
+                    product = product,
+                    onProductClicked = onItemClicked
+                )
             }
-
         }
     }
 }
@@ -70,7 +71,7 @@ private fun CategoryScreenPreview() {
                 category = Category(
                     id = 1,
                     title = "Shirts",
-                    description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
+                    description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
                     image = R.drawable.dummy_shirt,
                     products = listOf(dummyProduct, dummyProduct, dummyProduct, dummyProduct)
                 )

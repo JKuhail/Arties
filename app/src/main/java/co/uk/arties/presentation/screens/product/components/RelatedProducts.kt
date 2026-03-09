@@ -27,7 +27,8 @@ import co.uk.arties.utils.clickable
 @Composable
 fun RelatedProducts(
     modifier: Modifier = Modifier,
-    products: List<HomeItem> = emptyList()
+    products: List<HomeItem> = emptyList(),
+    onProductClicked: (Int) -> Unit = {}
 ) {
     Column(modifier = modifier.fillMaxWidth().padding(vertical = 16.dp)) {
         Row(

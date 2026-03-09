@@ -12,15 +12,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import co.uk.arties.core.dummyArtistsHomeCategory
-import co.uk.arties.core.dummyHomeCategories
 import co.uk.arties.core.dummyHomeUiState
 import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.presentation.screens.main.home.components.AppBar
 import co.uk.arties.presentation.screens.main.home.components.ArtistItem
 import co.uk.arties.presentation.screens.main.home.components.CategoryItem
 import co.uk.arties.presentation.screens.main.home.components.HomeHorizontalList
-import co.uk.arties.presentation.screens.main.home.state.HomeEvent
 import co.uk.arties.presentation.screens.main.home.state.HomeUiState
 import co.uk.arties.presentation.shared.components.ProductItem
 import co.uk.arties.ui.theme.ArtiesTheme
@@ -28,8 +25,16 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    state: HomeUiState?,
-    onEvent: (HomeEvent) -> Unit = {}
+    state: HomeUiState,
+    onSearchClicked: () -> Unit = {},
+    onFilterClicked: () -> Unit = {},
+    onNotificationClicked: () -> Unit = {},
+    onProfileClicked: () -> Unit = {},
+    onArtistClicked: (Int) -> Unit = {},
+    onCategoryClicked: (Int) -> Unit = {},
+    onProductClicked: (Int) -> Unit = {},
+    onLikeClicked: (Int, Int) -> Unit = { _, _ -> },
+    onSeeMoreClicked: (Int) -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -38,10 +43,10 @@ fun HomeScreen(
     ) {
         AppBar(
             showAppTitleAndIcons = true,
-            onSearchClicked = { onEvent(HomeEvent.SearchIconClicked) },
-            onFilterClicked = { onEvent(HomeEvent.FilterIconClicked) },
-            onNotificationIconClicked = { onEvent(HomeEvent.NotificationIconClicked) },
-            onProfileIconClicked = { onEvent(HomeEvent.ProfileIconClicked) }
+            onSearchClicked = onSearchClicked,
+            onFilterClicked = onFilterClicked,
+            onNotificationIconClicked = onNotificationClicked,
+            onProfileIconClicked = onProfileClicked
         )
         LazyColumn(
             modifier = Modifier
@@ -54,11 +59,11 @@ fun HomeScreen(
                     homeCategory = HomeCategory(
                         title = "Featured Artists",
                         id = 0,
-                        homeItems = state?.homeData?.featuredArtists ?: emptyList()
+                        homeItems = state.homeData?.featuredArtists ?: emptyList()
                     )
                 ) {
                     ArtistItem(artist = it) { id ->
-                        onEvent(HomeEvent.ArtistClicked(id))
+                        onArtistClicked(id)
                     }
                 }
             }
@@ -67,30 +72,28 @@ fun HomeScreen(
                     homeCategory = HomeCategory(
                         title = "Featured Categories",
                         id = 0,
-                        homeItems = state?.homeData?.featuredCategories ?: emptyList()
+                        homeItems = state.homeData?.featuredCategories ?: emptyList()
                     )
                 ) {
                     CategoryItem(category = it) { id ->
-                        onEvent(HomeEvent.CategoryClicked(id))
+                        onCategoryClicked(id)
                     }
                 }
             }
             items(
-                items = state?.homeData?.homeCategories ?: emptyList(),
+                items = state.homeData?.homeCategories ?: emptyList(),
             ) { category ->
-                HomeHorizontalList(homeCategory = category) { product ->
+                HomeHorizontalList(
+                    homeCategory = category,
+                    onSeeMoreClicked = { onSeeMoreClicked(category.id) }
+                ) { product ->
                     ProductItem(
                         product = product,
                         onProductClicked = { productId ->
-                            onEvent(HomeEvent.ProductClicked(productId))
+                            onProductClicked(productId)
                         },
                         onLikeClicked = { productId ->
-                            onEvent(
-                                HomeEvent.LikeClicked(
-                                    categoryId = category.id,
-                                    productId = productId
-                                )
-                            )
+                            onLikeClicked(category.id, productId)
                         }
                     )
                 }

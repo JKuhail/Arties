@@ -27,7 +27,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import co.uk.arties.R
 import co.uk.arties.presentation.screens.profile.components.ProfileOption
-import co.uk.arties.presentation.screens.profile.state.ProfileEvent
 import co.uk.arties.presentation.screens.profile.state.ProfileUiState
 import co.uk.arties.presentation.shared.components.MainIconButton
 import co.uk.arties.presentation.shared.components.SecondaryAppBar
@@ -37,8 +36,18 @@ import co.uk.arties.utils.clickable
 @Composable
 fun ProfileScreen(
     modifier: Modifier = Modifier,
-    uiState: ProfileUiState? = null,
-    onEvent: (ProfileEvent) -> Unit = {}
+    uiState: ProfileUiState,
+    onBackClicked: () -> Unit = {},
+    onEditProfileClicked: () -> Unit = {},
+    onSettingsClicked: () -> Unit = {},
+    onPasswordClicked: () -> Unit = {},
+    onAddressesClicked: () -> Unit = {},
+    onOrdersClicked: () -> Unit = {},
+    onPrivacyClicked: () -> Unit = {},
+    onTermsClicked: () -> Unit = {},
+    onAboutClicked: () -> Unit = {},
+    onDeleteClicked: () -> Unit = {},
+    onLogoutClicked: () -> Unit = {}
 ) {
     Column(modifier = modifier.fillMaxSize()) {
         Column(
@@ -46,9 +55,10 @@ fun ProfileScreen(
                 .fillMaxSize()
                 .background(color = MaterialTheme.colorScheme.background)
         ) {
-            SecondaryAppBar(title = stringResource(R.string.profile_screen_title)) {
-                onEvent(ProfileEvent.OnBackClicked)
-            }
+            SecondaryAppBar(
+                title = stringResource(R.string.profile_screen_title),
+                onBackClick = onBackClicked
+            )
             Column(
                 modifier = Modifier
                     .padding(horizontal = 16.dp)
@@ -68,15 +78,14 @@ fun ProfileScreen(
                             shape = MaterialTheme.shapes.small
                         )
                         .clip(MaterialTheme.shapes.small)
-                        .clickable { onEvent(ProfileEvent.OnEditProfileClicked) }
+                        .clickable(onClick = onEditProfileClicked)
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     MainIconButton(
                         onClick = { },
                         shape = RoundedCornerShape(50.dp),
-                        modifier = Modifier
-                            .size(64.dp)
+                        modifier = Modifier.size(64.dp)
                     ) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_nav_profile),
@@ -86,7 +95,7 @@ fun ProfileScreen(
                     }
                     Text(
                         modifier = Modifier.padding(horizontal = 8.dp),
-                        text = uiState?.userName ?: "",
+                        text = uiState.userName,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodyLarge.copy(fontSize = 22.sp)
                     )
@@ -105,7 +114,7 @@ fun ProfileScreen(
                     bottomCornerRadius = 8.dp,
                     icon = R.drawable.ic_profile_terms,
                     title = R.string.profile_screen_settings,
-                    onClick = { onEvent(ProfileEvent.OnSettingsClicked) }
+                    onClick = onSettingsClicked
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -115,7 +124,7 @@ fun ProfileScreen(
                     bottomCornerRadius = 0.dp,
                     icon = R.drawable.ic_profile_password,
                     title = R.string.profile_screen_password,
-                    onClick = { onEvent(ProfileEvent.OnPasswordClicked) }
+                    onClick = onPasswordClicked
                 )
                 Spacer(modifier = Modifier.height(1.dp))
                 ProfileOption(
@@ -123,7 +132,7 @@ fun ProfileScreen(
                     bottomCornerRadius = 0.dp,
                     icon = R.drawable.ic_profile_addresses,
                     title = R.string.profile_screen_addresses,
-                    onClick = { onEvent(ProfileEvent.OnAddressesClicked) }
+                    onClick = onAddressesClicked
                 )
                 Spacer(modifier = Modifier.height(1.dp))
                 ProfileOption(
@@ -131,7 +140,7 @@ fun ProfileScreen(
                     bottomCornerRadius = 8.dp,
                     icon = R.drawable.ic_profile_orders,
                     title = R.string.profile_screen_orders,
-                    onClick = { onEvent(ProfileEvent.OnOrdersClicked) }
+                    onClick = onOrdersClicked
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -141,7 +150,7 @@ fun ProfileScreen(
                     bottomCornerRadius = 0.dp,
                     icon = R.drawable.ic_profile_privacy,
                     title = R.string.profile_screen_privacy,
-                    onClick = { onEvent(ProfileEvent.OnPrivacyClicked) }
+                    onClick = onPrivacyClicked
                 )
                 Spacer(modifier = Modifier.height(1.dp))
                 ProfileOption(
@@ -149,7 +158,7 @@ fun ProfileScreen(
                     bottomCornerRadius = 0.dp,
                     icon = R.drawable.ic_profile_terms,
                     title = R.string.profile_screen_terms,
-                    onClick = { onEvent(ProfileEvent.OnTermsClicked) }
+                    onClick = onTermsClicked
                 )
                 Spacer(modifier = Modifier.height(1.dp))
                 ProfileOption(
@@ -157,7 +166,7 @@ fun ProfileScreen(
                     bottomCornerRadius = 8.dp,
                     icon = R.drawable.ic_profile_about,
                     title = R.string.profile_screen_about,
-                    onClick = { onEvent(ProfileEvent.OnAboutClicked) }
+                    onClick = onAboutClicked
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -168,7 +177,7 @@ fun ProfileScreen(
                     icon = R.drawable.ic_profile_delete,
                     tint = MaterialTheme.colorScheme.error,
                     title = R.string.profile_screen_delete,
-                    onClick = { onEvent(ProfileEvent.OnDeleteClicked) }
+                    onClick = onDeleteClicked
                 )
                 Spacer(modifier = Modifier.height(1.dp))
                 ProfileOption(
@@ -177,7 +186,7 @@ fun ProfileScreen(
                     icon = R.drawable.ic_profile_logout,
                     tint = MaterialTheme.colorScheme.error,
                     title = R.string.profile_screen_logout,
-                    onClick = { onEvent(ProfileEvent.OnLogoutClicked) }
+                    onClick = onLogoutClicked
                 )
                 Spacer(modifier = Modifier.height(16.dp))
             }
@@ -190,8 +199,7 @@ fun ProfileScreen(
 private fun ProfileScreenPreview() {
     ArtiesTheme {
         ProfileScreen(
-            uiState = ProfileUiState(),
-            onEvent = {}
+            uiState = ProfileUiState()
         )
     }
 }
