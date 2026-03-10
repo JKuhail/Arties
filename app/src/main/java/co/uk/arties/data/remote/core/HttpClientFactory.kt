@@ -13,17 +13,20 @@ import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.request.header
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
-import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.io.IOException
 import kotlinx.serialization.json.Json
 
 object HttpClientFactory {
 
     fun create(engine: HttpClientEngine, config: NetworkConfig): HttpClient {
         return HttpClient(engine) {
+
+            expectSuccess = true //Enable exceptions in the client
+
             // Logging
             install(Logging) {
-                level = if (config.isDebug) LogLevel.ALL else LogLevel.NONE
+                level = if (config.isDebug) LogLevel.BODY else LogLevel.NONE
                 logger = Logger.ANDROID
             }
 
@@ -48,11 +51,14 @@ object HttpClientFactory {
             install(HttpRequestRetry) {
                 maxRetries = config.retryCount
                 retryIf { _, response ->
-                    !response.status.isSuccess()
+                    response.status.value in 500..599
+                }
+                retryOnExceptionIf { _, cause ->
+                    cause is IOException
                 }
                 exponentialDelay(
-                    baseDelayMs = 1000L,
-                    maxDelayMs = 5000L
+                    base = 3.0,
+                    baseDelayMs = 1000L
                 )
             }
 

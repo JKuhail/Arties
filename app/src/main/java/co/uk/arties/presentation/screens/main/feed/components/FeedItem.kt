@@ -95,17 +95,19 @@ fun FeedItem(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        AsyncImage(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(150.dp, 350.dp)
-                .clip(MaterialTheme.shapes.large),
-            model = feed.mediaURLs.first(),
-            contentDescription = null,
-            contentScale = ContentScale.Crop
-        )
+        if (feed.mediaURLs.isNotEmpty()) {
+            AsyncImage(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(150.dp, 350.dp)
+                    .clip(MaterialTheme.shapes.large),
+                model = feed.mediaURLs.first(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop
+            )
 
-        Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+        }
 
         Row(
             modifier = Modifier

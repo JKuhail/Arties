@@ -1,7 +1,7 @@
 package co.uk.arties.data.repository
 
 import co.uk.arties.domain.util.CacheStrategy
-import co.uk.arties.domain.util.NetworkError
+import co.uk.arties.data.remote.core.NetworkError
 import co.uk.arties.domain.util.Result
 import co.uk.arties.domain.util.onError
 import co.uk.arties.domain.util.onSuccess

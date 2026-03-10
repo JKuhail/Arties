@@ -1,7 +1,7 @@
 package co.uk.arties.domain.repository
 
 import co.uk.arties.domain.models.Home
-import co.uk.arties.domain.util.NetworkError
+import co.uk.arties.data.remote.core.NetworkError
 import co.uk.arties.domain.util.Result
 import kotlinx.coroutines.flow.Flow
 
