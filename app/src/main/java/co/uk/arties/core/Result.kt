@@ -1,4 +1,6 @@
-package co.uk.arties.domain.util
+package co.uk.arties.core
+
+import co.uk.arties.data.remote.core.Error
 
 // Creates an alias for the Error type, named DomainError.
 typealias DomainError = Error

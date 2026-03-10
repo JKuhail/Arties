@@ -1,6 +1,6 @@
 package co.uk.arties.data.remote.core
 
-import co.uk.arties.domain.util.Error
+import co.uk.arties.data.remote.core.Error
 
 enum class NetworkError: Error {
     REQUEST_TIMEOUT,

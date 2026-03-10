@@ -5,14 +5,16 @@ import co.uk.arties.data.local.database.ArtiesDatabase
 import co.uk.arties.data.local.datastore.UserPreferencesDataStore
 import co.uk.arties.data.mappers.HomeMapper
 import co.uk.arties.data.remote.core.HttpClientFactory
-import co.uk.arties.data.remote.core.MockEngineFactory
 import co.uk.arties.data.remote.core.NetworkConfig
 import co.uk.arties.data.remote.api.HomeApi
-import co.uk.arties.data.remote.datasource.HomeApiImpl
+import co.uk.arties.data.remote.datasource.home.FakeHomeApiImpl
+import co.uk.arties.data.remote.datasource.home.HomeApiImpl
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.cio.CIO
 import kotlinx.serialization.json.Json
 import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.bind
 import org.koin.dsl.module
 
 val networkModule = module {
@@ -37,15 +39,7 @@ val networkModule = module {
         )
     }
 
-    // HTTP Client Engine (Mock in debug, CIO in production)
-    single<HttpClientEngine> {
-        val config = get<NetworkConfig>()
-        if (config.isDebug && config.useMock) {
-            MockEngineFactory.create(androidContext())
-        } else {
-            CIO.create()
-        }
-    }
+    single<HttpClientEngine> { CIO.create() }
 
     // HTTP Client
     single {
@@ -56,7 +50,14 @@ val networkModule = module {
     }
 
     // API implementations
-    single<HomeApi> { HomeApiImpl(get()) }
+    single<HomeApi> {
+        val config = get<NetworkConfig>()
+        if (config.isDebug && config.useMock) {
+            FakeHomeApiImpl(androidContext())
+        } else {
+            HomeApiImpl(get())
+        }
+    }
 }
 
 val databaseModule = module {

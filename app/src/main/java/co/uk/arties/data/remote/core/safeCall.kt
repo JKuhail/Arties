@@ -1,7 +1,6 @@
 package co.uk.arties.data.remote.core
 
-import co.uk.arties.data.remote.core.NetworkError
-import co.uk.arties.domain.util.Result
+import co.uk.arties.core.Result
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.ServerResponseException
 import kotlinx.coroutines.currentCoroutineContext

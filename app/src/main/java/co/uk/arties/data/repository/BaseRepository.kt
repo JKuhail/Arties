@@ -2,9 +2,9 @@ package co.uk.arties.data.repository
 
 import co.uk.arties.domain.util.CacheStrategy
 import co.uk.arties.data.remote.core.NetworkError
-import co.uk.arties.domain.util.Result
-import co.uk.arties.domain.util.onError
-import co.uk.arties.domain.util.onSuccess
+import co.uk.arties.core.Result
+import co.uk.arties.core.onError
+import co.uk.arties.core.onSuccess
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
@@ -60,7 +60,8 @@ abstract class BaseRepository<Remote, Local, Domain>(
 
             CacheStrategy.CACHE_FIRST -> {
                 // Emit cache first for immediate UI response
-                fetchFromLocal()?.let { cached ->
+                val cachedData = fetchFromLocal()
+                cachedData?.let { cached ->
                     emit(Result.Success(cached))
                 }
 
@@ -69,12 +70,12 @@ abstract class BaseRepository<Remote, Local, Domain>(
                 remoteResult.onSuccess { data ->
                     saveToLocal(data)
                     // Re-emit if different from cache
-                    if (data != fetchFromLocal()) {
+                    if (data != cachedData) {
                         emit(Result.Success(data))
                     }
                 }.onError { error ->
                     // Only emit error if we don't have cached data
-                    if (fetchFromLocal() == null) {
+                    if (cachedData == null) {
                         emit(Result.Error(error))
                     }
                 }

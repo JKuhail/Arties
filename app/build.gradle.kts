@@ -64,7 +64,6 @@ dependencies {
 
     implementation(libs.bundles.ktor)
     implementation(libs.bundles.coil)
-    implementation(libs.mockwebserver)
 
     // Room
     implementation(libs.bundles.room)

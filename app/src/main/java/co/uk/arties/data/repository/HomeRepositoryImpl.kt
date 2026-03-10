@@ -4,9 +4,8 @@ import co.uk.arties.data.local.datasource.HomeLocalDataSource
 import co.uk.arties.data.remote.api.HomeApi
 import co.uk.arties.domain.models.Home
 import co.uk.arties.domain.repository.HomeRepository
-import co.uk.arties.domain.util.CacheStrategy
 import co.uk.arties.data.remote.core.NetworkError
-import co.uk.arties.domain.util.Result
+import co.uk.arties.core.Result
 import kotlinx.coroutines.flow.Flow
 
 class HomeRepositoryImpl(
@@ -31,7 +30,7 @@ class HomeRepositoryImpl(
     }
 
     override fun getHome(): Flow<Result<Home, NetworkError>> {
-        return getData(CacheStrategy.CACHE_FIRST)
+        return getData()
     }
 
     suspend fun isCacheValid(maxAgeMs: Long): Boolean {

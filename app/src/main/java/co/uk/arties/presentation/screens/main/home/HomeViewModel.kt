@@ -3,8 +3,8 @@ package co.uk.arties.presentation.screens.main.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.uk.arties.domain.usecases.GetHomeUseCase
-import co.uk.arties.domain.util.onError
-import co.uk.arties.domain.util.onSuccess
+import co.uk.arties.core.onError
+import co.uk.arties.core.onSuccess
 import co.uk.arties.presentation.screens.main.home.state.HomeUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
