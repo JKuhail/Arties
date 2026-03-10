@@ -16,7 +16,6 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyWishlistUiState
-import co.uk.arties.presentation.screens.main.wishlist.state.WishlistEvent
 import co.uk.arties.presentation.screens.main.wishlist.state.WishlistUiState
 import co.uk.arties.presentation.shared.components.ProductItem
 import co.uk.arties.presentation.shared.components.SecondaryAppBar
@@ -25,8 +24,9 @@ import co.uk.arties.ui.theme.ArtiesTheme
 @Composable
 fun WishlistScreen(
     modifier: Modifier = Modifier,
-    state: WishlistUiState? = null,
-    onEvent: (WishlistEvent) -> Unit = {}
+    state: WishlistUiState,
+    onItemClicked: (Int) -> Unit = {},
+    onItemRemoved: (Int) -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -47,17 +47,14 @@ fun WishlistScreen(
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(
-                items = state?.wishlistData ?: emptyList(),
+                items = state.wishlistData ?: emptyList(),
                 key = { it.id }
-            ) {
+            ) { item ->
                 ProductItem(
-                    product = it.copy(isLiked = true),
-                    onProductClicked = { id ->
-                        onEvent(WishlistEvent.OnItemClicked(id))
-                    },
-                    onLikeClicked = { id ->
-                        onEvent(WishlistEvent.OnItemRemoved(id))
-                    })
+                    product = item.copy(isLiked = true),
+                    onProductClicked = onItemClicked,
+                    onLikeClicked = onItemRemoved
+                )
             }
         }
     }

@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import co.uk.arties.R
 import co.uk.arties.core.dummyFeed
 import co.uk.arties.domain.models.Feed
-import co.uk.arties.presentation.screens.main.feed.state.FeedEvent
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
 import coil3.compose.AsyncImage
@@ -40,8 +39,10 @@ import coil3.compose.AsyncImage
 @Composable
 fun FeedItem(
     modifier: Modifier = Modifier,
-    feed: Feed? = dummyFeed,
-    onEvent: (FeedEvent) -> Unit = {}
+    feed: Feed,
+    onArtistClicked: (String) -> Unit = {},
+    onItemClicked: (String) -> Unit = {},
+    onLikeClicked: (String) -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -51,10 +52,8 @@ fun FeedItem(
                 color = MaterialTheme.colorScheme.surfaceContainer,
                 shape = MaterialTheme.shapes.large
             )
-            .clickable { onEvent(FeedEvent.OnItemClicked(feed?.id ?: "")) }
+            .clickable { onItemClicked(feed.id) }
             .padding(8.dp)
-
-
     ) {
         Box(
             modifier = Modifier.fillMaxWidth()
@@ -64,7 +63,7 @@ fun FeedItem(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .clip(MaterialTheme.shapes.large)
-                    .clickable { onEvent(FeedEvent.OnArtistClicked(feed?.artistId ?: "")) }
+                    .clickable { onArtistClicked(feed.artistId) }
                     .padding(end = 8.dp)
             ) {
                 Image(
@@ -78,27 +77,17 @@ fun FeedItem(
                 Spacer(modifier = Modifier.width(8.dp))
 
                 Text(
-                    text = feed?.artistName ?: "",
+                    text = feed.artistName,
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
-/*            Icon(
-                modifier = Modifier
-                    .size(18.dp)
-                    .clip(CircleShape)
-                    .clickable { onEvent(FeedEvent.OnOptionsClicked(feed?.id ?: "")) }
-                    .align(Alignment.CenterEnd),
-                painter = painterResource(R.drawable.ic_more),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurface
-            )*/
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = feed?.content ?: "",
+            text = feed.content,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Start
@@ -106,17 +95,19 @@ fun FeedItem(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        AsyncImage(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(150.dp, 350.dp)
-                .clip(MaterialTheme.shapes.large),
-            model = feed?.mediaURLs?.first(),
-            contentDescription = null,
-            contentScale = ContentScale.Crop
-        )
+        if (feed.mediaURLs.isNotEmpty()) {
+            AsyncImage(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(150.dp, 350.dp)
+                    .clip(MaterialTheme.shapes.large),
+                model = feed.mediaURLs.first(),
+                contentDescription = null,
+                contentScale = ContentScale.Crop
+            )
 
-        Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+        }
 
         Row(
             modifier = Modifier
@@ -125,26 +116,20 @@ fun FeedItem(
         ) {
             Button(
                 modifier = Modifier.weight(1f),
-                onClick = { onEvent(FeedEvent.OnLikeClicked(feed?.id ?: "")) },
+                onClick = { onLikeClicked(feed.id) },
                 shape = MaterialTheme.shapes.large,
-
                 contentPadding = PaddingValues(horizontal = 8.dp)
             ) {
                 Icon(
-                    modifier = Modifier
-                        .size(20.dp),
+                    modifier = Modifier.size(20.dp),
                     painter = painterResource(
-                        id =
-                            if (feed?.isLiked == true)
-                                R.drawable.ic_like_filled
-                            else
-                                R.drawable.ic_like_outlined
+                        id = if (feed.isLiked) R.drawable.ic_like_filled else R.drawable.ic_like_outlined
                     ),
                     contentDescription = null
                 )
                 Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                 Text(
-                    text = feed?.upvote.toString(),
+                    text = feed.upvote.toString(),
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Start
                 )
@@ -157,6 +142,8 @@ fun FeedItem(
 @Composable
 private fun FeedItemPreview() {
     ArtiesTheme {
-        FeedItem()
+        FeedItem(
+            feed = dummyFeed
+        )
     }
 }

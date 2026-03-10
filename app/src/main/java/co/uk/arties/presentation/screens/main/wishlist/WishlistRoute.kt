@@ -1,11 +1,9 @@
 package co.uk.arties.presentation.screens.main.wishlist
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import co.uk.arties.presentation.screens.main.wishlist.state.WishlistEffect
 import co.uk.arties.presentation.navigation.NavRoutes
 import org.koin.androidx.compose.koinViewModel
 
@@ -16,17 +14,9 @@ fun WishlistRoute(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    LaunchedEffect(Unit) {
-        viewModel.effect.collect { effect ->
-            when (effect) {
-                is WishlistEffect.NavigateToProduct -> {
-                    navController.navigate(NavRoutes.ProductDetails.route)
-                }
-            }
-        }
-    }
     WishlistScreen(
         state = state,
-        onEvent = viewModel::onEvent
+        onItemClicked = { navController.navigate(NavRoutes.ProductDetails.route) },
+        onItemRemoved = viewModel::onItemRemoved
     )
 }

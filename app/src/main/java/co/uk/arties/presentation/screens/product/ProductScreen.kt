@@ -34,10 +34,9 @@ import co.uk.arties.core.dummyProductDetails
 import co.uk.arties.presentation.screens.product.components.ProductAppBar
 import co.uk.arties.presentation.screens.product.components.ProductBottomActions
 import co.uk.arties.presentation.screens.product.components.ProductImagesSlider
+import co.uk.arties.presentation.screens.product.components.ProductQuantity
 import co.uk.arties.presentation.screens.product.components.ProductReviews
 import co.uk.arties.presentation.screens.product.components.RelatedProducts
-import co.uk.arties.presentation.screens.product.components.ProductQuantity
-import co.uk.arties.presentation.screens.product.state.ProductEvent
 import co.uk.arties.presentation.screens.product.state.ProductUiState
 import co.uk.arties.presentation.shared.components.RadioButtonGroup
 import co.uk.arties.presentation.shared.components.SecondaryButton
@@ -49,7 +48,17 @@ import co.uk.arties.utils.clickable
 fun ProductScreen(
     modifier: Modifier = Modifier,
     uiState: ProductUiState,
-    onEvent: (ProductEvent) -> Unit = {}
+    onBackClicked: () -> Unit = {},
+    onLikeClicked: (Int) -> Unit = {},
+    onShareClicked: (String) -> Unit = {},
+    onReviewsClicked: (Int) -> Unit = {},
+    onArtistClicked: (Int) -> Unit = {},
+    onFollowClicked: (Int) -> Unit = {},
+    onQuantityChanged: (Int) -> Unit = {},
+    onImageClicked: (String) -> Unit = {},
+    onBuyNowClicked: (Int) -> Unit = {},
+    onAddToCartClicked: (Int) -> Unit = {},
+    onRelatedProductClicked: (Int) -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
     val headerHeight = 360.dp
@@ -76,9 +85,7 @@ fun ProductScreen(
                 ProductImagesSlider(
                     modifier = Modifier.fillMaxSize(),
                     images = uiState.productData?.image ?: emptyList(),
-                    onImageClicked = {
-                        onEvent(ProductEvent.OnImageClicked(it.toString()))
-                    }
+                    onImageClicked = onImageClicked
                 )
             }
 
@@ -99,9 +106,7 @@ fun ProductScreen(
                                 topEnd = 12.dp,
                             )
                         )
-                        .clickable {
-                            onEvent(ProductEvent.OnReviewsClicked(uiState.productData?.id ?: 0))
-                        }
+                        .clickable { onReviewsClicked(uiState.productData?.id ?: 0) }
                         .padding(all = 16.dp)
                 ) {
                     Row(
@@ -139,13 +144,7 @@ fun ProductScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(color = MaterialTheme.colorScheme.surfaceContainerHighest)
-                        .clickable {
-                            onEvent(
-                                ProductEvent.OnArtistClicked(
-                                    uiState.productData?.artistId ?: 0
-                                )
-                            )
-                        }
+                        .clickable { onArtistClicked(uiState.productData?.artistId ?: 0) }
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -182,13 +181,7 @@ fun ProductScreen(
                     Spacer(modifier = Modifier.weight(1f))
                     SecondaryButton(
                         text = R.string.product_follow,
-                        onClick = {
-                            onEvent(
-                                ProductEvent.OnFollowClicked(
-                                    uiState.productData?.artistId ?: 0
-                                )
-                            )
-                        }
+                        onClick = { onFollowClicked(uiState.productData?.artistId ?: 0) }
                     )
                 }
                 Spacer(
@@ -253,9 +246,7 @@ fun ProductScreen(
                 )
                 ProductQuantity(
                     quantity = uiState.productData?.quantity ?: 1,
-                    onQuantityChanged = {
-                        onEvent(ProductEvent.OnQuantityChanged(it))
-                    }
+                    onQuantityChanged = onQuantityChanged
                 )
                 Spacer(
                     modifier = Modifier
@@ -264,43 +255,25 @@ fun ProductScreen(
                         .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f))
                 )
                 RelatedProducts(
-                    products = dummyHomeCategory.homeItems
+                    products = dummyHomeCategory.homeItems,
+                    onProductClicked = onRelatedProductClicked
                 )
             }
             Spacer(modifier = Modifier.padding(vertical = 40.dp))
         }
         ProductAppBar(
             modifier = Modifier.align(Alignment.TopCenter),
-            onBackClicked = { onEvent(ProductEvent.OnBackClicked) },
-            onLikeClicked = { onEvent(ProductEvent.OnLikeClicked(uiState.productData?.id ?: 0)) },
-            onShareClicked = {
-                onEvent(
-                    ProductEvent.OnShareClicked(
-                        uiState.productData?.shareUrl ?: ""
-                    )
-                )
-            }
+            onBackClicked = onBackClicked,
+            onLikeClicked = { onLikeClicked(uiState.productData?.id ?: 0) },
+            onShareClicked = { onShareClicked(uiState.productData?.shareUrl ?: "") }
         )
         ProductBottomActions(
             modifier = Modifier.align(Alignment.BottomCenter),
-            onBuyNowClicked = {
-                onEvent(
-                    ProductEvent.OnBuyNowClicked(
-                        uiState.productData?.id ?: 0
-                    )
-                )
-            },
-            onAddToCartClicked = {
-                onEvent(
-                    ProductEvent.OnAddToCartClicked(
-                        uiState.productData?.id ?: 0
-                    )
-                )
-            }
+            onBuyNowClicked = { onBuyNowClicked(uiState.productData?.id ?: 0) },
+            onAddToCartClicked = { onAddToCartClicked(uiState.productData?.id ?: 0) }
         )
     }
 }
-
 
 @PreviewLightDark
 @Composable

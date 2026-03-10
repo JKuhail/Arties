@@ -1,4 +1,6 @@
-package co.uk.arties.domain.util
+package co.uk.arties.data.remote.core
+
+import co.uk.arties.data.remote.core.Error
 
 enum class NetworkError: Error {
     REQUEST_TIMEOUT,
@@ -6,5 +8,8 @@ enum class NetworkError: Error {
     NO_INTERNET_CONNECTION,
     SERIALIZATION_ERROR,
     SERVER_ERROR,
+    UNAUTHORIZED,
+    NOT_FOUND,
+    FORBIDDEN,
     UNKNOWN_ERROR
 }

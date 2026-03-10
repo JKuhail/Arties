@@ -20,7 +20,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import co.uk.arties.R
-import co.uk.arties.presentation.screens.registration.forgot_password.state.ForgotPasswordEvent
 import co.uk.arties.presentation.screens.registration.forgot_password.state.ForgotPasswordUiState
 import co.uk.arties.presentation.shared.components.MainButton
 import co.uk.arties.presentation.shared.components.MainTextField
@@ -31,14 +30,16 @@ import co.uk.arties.ui.theme.ArtiesTheme
 fun ForgotPasswordScreen(
     modifier: Modifier = Modifier,
     uiState: ForgotPasswordUiState,
-    onEvent: (ForgotPasswordEvent) -> Unit
+    onEmailChanged: (String) -> Unit = {},
+    onSubmitClicked: () -> Unit = {},
+    onBackClicked: () -> Unit = {}
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        SecondaryAppBar(title = "") { onEvent(ForgotPasswordEvent.BackClicked) }
+        SecondaryAppBar(title = "", onBackClick = onBackClicked)
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -69,7 +70,7 @@ fun ForgotPasswordScreen(
                 modifier = Modifier.fillMaxWidth(),
                 title = R.string.login_screen_email,
                 value = uiState.email,
-                onValueChange = { onEvent(ForgotPasswordEvent.EmailChanged(it)) },
+                onValueChange = onEmailChanged,
                 hint = R.string.login_screen_email_hint,
                 leadingIcon = R.drawable.ic_mail,
                 keyboardType = KeyboardType.Email
@@ -78,7 +79,7 @@ fun ForgotPasswordScreen(
             MainButton(
                 modifier = Modifier.fillMaxWidth(),
                 text = R.string.forgot_password_screen_submit_button,
-                onClick = { onEvent(ForgotPasswordEvent.SubmitClicked) }
+                onClick = onSubmitClicked
             )
         }
     }
@@ -89,8 +90,7 @@ fun ForgotPasswordScreen(
 private fun ForgotPasswordScreenPreview() {
     ArtiesTheme {
         ForgotPasswordScreen(
-            uiState = ForgotPasswordUiState(),
-            onEvent = {}
+            uiState = ForgotPasswordUiState()
         )
     }
 }

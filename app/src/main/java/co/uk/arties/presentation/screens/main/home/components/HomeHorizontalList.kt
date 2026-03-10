@@ -22,7 +22,6 @@ import co.uk.arties.R
 import co.uk.arties.core.dummyArtistsHomeCategory
 import co.uk.arties.domain.models.HomeCategory
 import co.uk.arties.domain.models.HomeItem
-import co.uk.arties.presentation.screens.main.home.state.HomeEvent
 import co.uk.arties.ui.theme.ArtiesTheme
 import co.uk.arties.utils.clickable
 
@@ -30,7 +29,7 @@ import co.uk.arties.utils.clickable
 fun HomeHorizontalList(
     modifier: Modifier = Modifier,
     homeCategory: HomeCategory,
-    onEvent: (HomeEvent) -> Unit = {},
+    onSeeMoreClicked: () -> Unit = {},
     composable: @Composable (item: HomeItem) -> Unit = {}
 ) {
     Column(
@@ -52,8 +51,8 @@ fun HomeHorizontalList(
             )
             Text(
                 modifier = Modifier
-                    .clickable { onEvent(HomeEvent.SeeMoreClicked(homeCategory.id)) }
-                    .padding(8.dp),
+                .clickable { onSeeMoreClicked() }
+                .padding(8.dp),
                 text = stringResource(R.string.home_see_more),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onBackground

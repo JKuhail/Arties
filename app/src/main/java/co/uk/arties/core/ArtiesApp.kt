@@ -1,6 +1,7 @@
 package co.uk.arties.core
 
 import android.app.Application
+import co.uk.arties.di.databaseModule
 import co.uk.arties.di.networkModule
 import co.uk.arties.di.repositoryModule
 import co.uk.arties.di.viewModelModule
@@ -18,6 +19,7 @@ class ArtiesApp : Application() {
             modules(
                 viewModelModule,
                 networkModule,
+                databaseModule,
                 repositoryModule
             )
         }

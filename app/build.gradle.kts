@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -63,8 +64,13 @@ dependencies {
 
     implementation(libs.bundles.ktor)
     implementation(libs.bundles.coil)
-    implementation(libs.mockwebserver)
 
+    // Room
+    implementation(libs.bundles.room)
+    ksp(libs.room.compiler)
+
+    // DataStore
+    implementation(libs.bundles.datastore)
 
     testImplementation(libs.junit)
 
